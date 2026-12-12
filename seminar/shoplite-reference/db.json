@@ -1,0 +1,58 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Asha",
+      "email": "asha@college.edu",
+      "password": "1234"
+    }
+  ],
+  "metrics": {
+    "orders": 128,
+    "revenue": 184500,
+    "customers": 86,
+    "returns": 3
+  },
+  "products": [
+    {
+      "id": 1,
+      "title": "Wireless Earbuds",
+      "price": 1499,
+      "rating": 4.3,
+      "stock": 24,
+      "category": "Audio"
+    },
+    {
+      "id": 2,
+      "title": "Smart Watch",
+      "price": 2999,
+      "rating": 4.1,
+      "stock": 12,
+      "category": "Wearables"
+    },
+    {
+      "id": 3,
+      "title": "Power Bank 20000mAh",
+      "price": 1299,
+      "rating": 4.5,
+      "stock": 40,
+      "category": "Accessories"
+    },
+    {
+      "id": 4,
+      "title": "Bluetooth Speaker",
+      "price": 1899,
+      "rating": 4.2,
+      "stock": 8,
+      "category": "Audio"
+    },
+    {
+      "title": "Sample Product 5",
+      "price": 999,
+      "rating": 4,
+      "stock": 5,
+      "category": "New",
+      "id": 5
+    }
+  ]
+}

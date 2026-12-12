@@ -1,0 +1,138 @@
+window.QUIZ = {
+  unit4: [
+    {
+      q: 'What does React Native render on an Android phone?',
+      options: ['A WebView showing HTML', 'Real native views such as android.view.View and TextView', 'A canvas painted by Skia', 'A PDF of the UI'],
+      answer: 1,
+      why: 'RN maps components to platform widgets via the Fabric renderer. Painting its own pixels is Flutter; WebViews are Capacitor/Ionic.',
+    },
+    {
+      q: 'In the New Architecture, what replaces the asynchronous JSON bridge?',
+      options: ['Metro', 'JSI (JavaScript Interface)', 'Yoga', 'Expo Go'],
+      answer: 1,
+      why: 'JSI lets JS hold direct references to C++ host objects, enabling synchronous calls, Fabric and Turbo Modules.',
+    },
+    {
+      q: 'Which command installs a native library at the version compatible with your Expo SDK?',
+      options: ['npm install expo-camera@latest', 'npx expo install expo-camera', 'expo add camera', 'npx react-native link expo-camera'],
+      answer: 1,
+      why: 'npx expo install reads the SDK\'s bundledNativeModules list and picks the matching version.',
+    },
+    {
+      q: 'What is the default flexDirection of a View in React Native?',
+      options: ['row', 'column', 'row-reverse', 'none'],
+      answer: 1,
+      why: 'RN defaults to column (mobile screens are vertical). CSS on the web defaults to row.',
+    },
+    {
+      q: 'With flexDirection: \'row\', which property centres children horizontally?',
+      options: ['alignItems: \'center\'', 'justifyContent: \'center\'', 'textAlign: \'center\'', 'alignSelf: \'center\''],
+      answer: 1,
+      why: 'justifyContent works on the main axis, which is horizontal for row.',
+    },
+    {
+      q: 'Where must the string "Hello" be placed?',
+      options: ['Directly inside <View>', 'Inside <Text>', 'Inside <Image>', 'Anywhere'],
+      answer: 1,
+      why: 'All text must be wrapped in <Text>, otherwise RN throws "Text strings must be rendered within a <Text> component".',
+    },
+    {
+      q: 'useEffect(() => { fetchData(); }, []) runs…',
+      options: ['On every render', 'Once after the first render', 'Never', 'Only on unmount'],
+      answer: 1,
+      why: 'An empty dependency array means the effect runs once after mount. Return a function for cleanup on unmount.',
+    },
+    {
+      q: 'How do you pass a product to the Details screen?',
+      options: ['global.product = p', 'navigation.navigate(\'Details\', { product: p })', 'props.product = p', 'AsyncStorage'],
+      answer: 1,
+      why: 'Params are the second argument to navigate and are read in the screen via route.params.',
+    },
+    {
+      q: 'Which Platform API returns 34 on an Android 14 device?',
+      options: ['Platform.OS', 'Platform.Version', 'Platform.select', 'Dimensions.get'],
+      answer: 1,
+      why: 'Platform.Version is the API level on Android (number) and the OS version string on iOS.',
+    },
+    {
+      q: 'Why use FlatList instead of ScrollView for 1,000 products?',
+      options: ['It looks nicer', 'It virtualizes, rendering only visible rows', 'ScrollView cannot scroll', 'FlatList works offline'],
+      answer: 1,
+      why: 'ScrollView renders every child at once; FlatList keeps a small render window, which saves memory and time.',
+    },
+  ],
+  unit5: [
+    {
+      q: 'In the gesture responder system, which callback fires when a view becomes the responder?',
+      options: ['onResponderMove', 'onResponderGrant', 'onResponderRelease', 'onPress'],
+      answer: 1,
+      why: 'After onStartShouldSetResponder returns true, onResponderGrant fires. Use it to highlight or pick up the element.',
+    },
+    {
+      q: 'A component subscribes late to a BehaviorSubject whose last value was 5. It receives…',
+      options: ['Nothing until the next emission', '5 immediately, then future values', 'All past values', 'An error'],
+      answer: 1,
+      why: 'BehaviorSubject stores the current value and replays it to every new subscriber. A plain Subject does not.',
+    },
+    {
+      q: 'Where should a JWT access token be stored on the device?',
+      options: ['AsyncStorage', 'A global variable', 'expo-secure-store (Keystore/Keychain)', 'In the source code'],
+      answer: 2,
+      why: 'SecureStore encrypts using the platform keystore. AsyncStorage is plain text.',
+    },
+    {
+      q: 'What is the best place to attach "Authorization: Bearer <token>" to every request?',
+      options: ['In every component', 'An axios request interceptor', 'The response interceptor', 'app.json'],
+      answer: 1,
+      why: 'Request interceptors run before each request, which keeps auth logic in one place.',
+    },
+    {
+      q: 'Which HTTP method fully replaces a resource in json-server?',
+      options: ['PATCH', 'PUT', 'POST', 'GET'],
+      answer: 1,
+      why: 'PUT replaces the whole object; PATCH merges only the given fields.',
+    },
+    {
+      q: 'In RTL, which query waits for an element that appears after an async API call?',
+      options: ['getByText', 'queryByText', 'findByText', 'getAllByText'],
+      answer: 2,
+      why: 'findBy* returns a Promise that resolves when the element appears (or times out).',
+    },
+    {
+      q: 'To keep 60 fps, how long does each frame have?',
+      options: ['~1.6 ms', '~16.7 ms', '~60 ms', '~100 ms'],
+      answer: 1,
+      why: '1000 ms / 60 frames ≈ 16.67 ms. Long JS tasks cause dropped frames (jank).',
+    },
+    {
+      q: 'Which errors does a React Error Boundary NOT catch?',
+      options: ['Errors thrown while rendering children', 'Errors in lifecycle methods', 'Errors inside async event handlers', 'Errors in constructors of children'],
+      answer: 2,
+      why: 'Boundaries catch render/lifecycle errors. Use try/catch for event handlers and async code.',
+    },
+    {
+      q: 'What is Headless JS?',
+      options: ['Running RN without React', 'Running a JS task in the background on Android without UI', 'A testing tool', 'A CSS framework'],
+      answer: 1,
+      why: 'A HeadlessJsTaskService starts the JS runtime and executes a task registered with AppRegistry.registerHeadlessTask.',
+    },
+    {
+      q: 'Which artifact does Google Play require for new apps?',
+      options: ['.apk', '.aab (Android App Bundle)', '.ipa', '.zip'],
+      answer: 1,
+      why: 'Play requires AAB; APKs are used for direct installs and testing (EAS "preview" profile).',
+    },
+    {
+      q: 'Why does react-native-google-mobile-ads not work in Expo Go?',
+      options: ['Ads are illegal', 'It contains custom native code that Expo Go does not include', 'It needs iOS', 'It needs Redux'],
+      answer: 1,
+      why: 'Expo Go ships a fixed set of native modules. Libraries with their own native code need a development build.',
+    },
+    {
+      q: 'In Redux, what is a reducer?',
+      options: ['A function that makes network calls', 'A pure function (state, action) => newState', 'A React component', 'A middleware for logging'],
+      answer: 1,
+      why: 'Reducers must be pure and synchronous. Side effects belong in thunks or middleware.',
+    },
+  ],
+};

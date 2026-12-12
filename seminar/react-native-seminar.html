@@ -1,0 +1,2974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>React Native Seminar — 24IT601 Units IV &amp; V</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#61dafb" />
+      </marker>
+      <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#a78bfa" />
+      </marker>
+      <marker id="arrowm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#9aa6cf" />
+      </marker>
+    </defs>
+  </svg>
+
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="-11.5 -10.23 23 20.46" aria-hidden="true"><circle r="2.05" fill="#61dafb"/><g stroke="#61dafb" stroke-width="1" fill="none"><ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/></g></svg>
+      <div>React Native — Cross-Platform App Development<small>24IT601 Mobile Application Framework &amp; Development · Units IV &amp; V</small></div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Units">
+      <button class="tab-btn" role="tab" data-tab="unit4">Unit IV · React Native</button>
+      <button class="tab-btn" role="tab" data-tab="unit5">Unit V · Interaction, Testing &amp; Deployment</button>
+    </nav>
+    <div class="tools">
+      <button class="tool-btn" id="btn-playground" aria-label="Open empty live playground">▶ Playground</button>
+      <button class="tool-btn" id="btn-font-down" aria-label="Decrease font size">A−</button>
+      <button class="tool-btn" id="btn-font-up" aria-label="Increase font size">A+</button>
+      <button class="tool-btn" id="btn-theme" aria-label="Toggle light or dark theme">◐</button>
+    </div>
+  </header>
+  <div class="versions" aria-label="Project versions used in this seminar">
+    <span class="pill">Expo SDK <b>52.0.32</b></span>
+    <span class="pill">React Native <b>0.76.7</b></span>
+    <span class="pill">React <b>18.3.1</b></span>
+    <span class="pill">React Navigation <b>7 (stack)</b></span>
+    <span class="pill">New Architecture <b>enabled</b></span>
+    <span class="pill">JS engine <b>Hermes</b></span>
+    <span class="pill">Axios <b>1.7</b></span>
+    <span class="pill">Node <b>20 / 22 LTS</b></span>
+  </div>
+
+  <!-- ============================== UNIT IV ============================== -->
+  <div class="panel" id="unit4" role="tabpanel">
+    <aside class="side" aria-label="Unit IV topics">
+      <h3>Unit IV topics</h3>
+      <ol></ol>
+      <div class="progress"><span class="progress-text"></span><div class="bar"><span></span></div></div>
+    </aside>
+    <main class="content">
+      <div class="hero">
+        <h1>Unit IV — React Native (Cross-Platform Dev Framework)</h1>
+        <p>What it is, why teams use it, and how it works under the hood. Then setup with Expo, core components, events, styling, Flexbox, navigation, hooks, and device-specific code. Every <b>▶ Run &amp; edit live</b> button opens a phone preview where you can change the code and see the result instantly.</p>
+      </div>
+
+      <!-- 1. WHAT WHY HOW -->
+      <section class="topic" id="u4-intro" data-title="What, Why & How">
+        <h2>React Native: What, Why &amp; How</h2>
+        <p class="lead">React Native (RN) is an open-source framework from Meta (2015) for building <b>truly native</b> Android and iOS apps (plus web) using <b>JavaScript/TypeScript and React</b>.</p>
+
+        <div class="grid3">
+          <div class="card"><h4>WHAT</h4><p>A library that lets you describe UI with React components like <code>&lt;View&gt;</code> and <code>&lt;Text&gt;</code>. At runtime they become real platform widgets (<code>android.view.View</code>, <code>UIView</code>). It is <b>not</b> a WebView or a website in a wrapper.</p></div>
+          <div class="card"><h4>WHY</h4><ul><li>One codebase → Android + iOS + Web (~85–95% shared)</li><li>Reuse React skills &amp; npm ecosystem</li><li>Fast Refresh: edit → see in &lt;1s</li><li>Native performance &amp; look-and-feel</li><li>Used by Instagram, Facebook, Discord, Shopify, Microsoft Office, Coinbase</li></ul></div>
+          <div class="card"><h4>HOW</h4><p>Your JS runs on the <b>Hermes</b> engine on the device. React works out what changed, and the <b>Fabric</b> renderer creates or updates native views through <b>JSI</b>, a direct C++ interface. Native features like camera and biometrics are exposed as <b>Turbo Modules</b>.</p></div>
+        </div>
+
+        <h3>How React Native works (New Architecture, RN 0.76+)</h3>
+        <div class="diagram">
+          <div class="layers">
+            <div class="layer"><div class="node c1">Your App code<small>JS / TS + React components (App.js, screens)</small></div></div>
+            <div class="layer-link">↓ <b>Metro bundler</b> packs all files into one JS bundle</div>
+            <div class="layer"><div class="node c2">JS Thread — Hermes engine<small>runs React, your logic, state, hooks</small></div></div>
+            <div class="layer-link">↕ <b>JSI</b> (JavaScript Interface) — direct, synchronous C++ calls (no JSON bridge)</div>
+            <div class="layer"><div class="node c3">Fabric Renderer<small>turns React tree into native views, Yoga computes Flexbox layout</small></div><div class="node c3">Turbo Modules<small>lazy-loaded native APIs: camera, storage, sensors</small></div></div>
+            <div class="layer-link">↓ draws on the <b>UI (main) thread</b></div>
+            <div class="layer"><div class="node c4">Android<small>android.view.View, TextView, ImageView</small></div><div class="node c4">iOS<small>UIView, UILabel, UIImageView</small></div><div class="node c4">Web<small>react-native-web → div, span, img</small></div></div>
+          </div>
+          <p class="cap">Fig 4.1 — React Native rendering pipeline. HalcyonNest has <code>"newArchEnabled": true</code> in <code>app.json</code>.</p>
+        </div>
+
+        <h3>Old Bridge vs New Architecture</h3>
+        <table>
+          <tr><th></th><th>Old architecture (Bridge, before 0.76)</th><th>New architecture (default from RN 0.76)</th></tr>
+          <tr><td>Communication</td><td>Async JSON messages serialized over a "bridge"</td><td>JSI: JS holds direct references to C++ objects</td></tr>
+          <tr><td>Renderer</td><td>Paper (async only)</td><td>Fabric (sync + concurrent React 18 features)</td></tr>
+          <tr><td>Native modules</td><td>All loaded at startup</td><td>Turbo Modules, loaded lazily → faster startup</td></tr>
+          <tr><td>Type safety</td><td>Manual</td><td>Codegen generates typed glue from TS/Flow specs</td></tr>
+        </table>
+
+        <h3>Quick recap from Unit I: where RN sits</h3>
+        <table>
+          <tr><th>Approach</th><th>Language</th><th>UI rendered by</th><th>Example</th></tr>
+          <tr><td>Native</td><td>Kotlin / Swift</td><td>Platform widgets</td><td>Android with Kotlin</td></tr>
+          <tr><td><b>React Native</b></td><td>JS / TS</td><td><b>Platform widgets</b> (via Fabric)</td><td>Instagram, HalcyonNest</td></tr>
+          <tr><td>Flutter</td><td>Dart</td><td>Its own engine (Skia / Impeller) paints pixels</td><td>Google Pay</td></tr>
+          <tr><td>Capacitor / Ionic</td><td>HTML/CSS/JS</td><td>WebView</td><td>Hybrid web apps</td></tr>
+        </table>
+
+        <div class="callout"><strong>One-line definition for exams</strong>React Native is a cross-platform framework that uses React's declarative component model in JavaScript to render native platform UI components, communicating with native code through JSI.</div>
+      </section>
+
+      <!-- 2. EXPO -->
+      <section class="topic" id="u4-expo" data-title="Expo: the toolchain">
+        <h2>Expo — the recommended way to build RN apps</h2>
+        <p class="lead">Expo is a framework and set of tools on top of React Native: a CLI, SDK modules (camera, sensors, auth…), Expo Go for instant testing, and EAS for cloud builds. The official React Native docs recommend starting with a framework like Expo.</p>
+
+        <div class="diagram">
+          <div class="flow">
+            <div class="node c1">Your code<small>App.js + screens</small></div>
+            <div class="arr">→</div>
+            <div class="node c2">Expo CLI + Metro<small>npx expo start</small></div>
+            <div class="arr">→</div>
+            <div class="flow v">
+              <div class="node c3">📱 Expo Go app<small>scan QR (same Wi-Fi)</small></div>
+              <div class="node c3">🤖 Android Emulator<small>press <b>a</b></small></div>
+              <div class="node c3">🍎 iOS Simulator<small>press <b>i</b> (macOS only)</small></div>
+              <div class="node c3">🌐 Browser<small>press <b>w</b></small></div>
+            </div>
+          </div>
+          <div class="flow" style="margin-top:1rem">
+            <div class="node c1">Same code</div><div class="arr">→</div>
+            <div class="node c4">EAS Build (cloud)<small>eas build -p android</small></div><div class="arr">→</div>
+            <div class="node c5">.apk / .aab<small>install or upload to Play Store</small></div>
+          </div>
+          <p class="cap">Fig 4.2 — Expo development and build workflow</p>
+        </div>
+
+        <div class="grid2">
+          <div class="card"><h4>Expo Go</h4><p>A sandbox app from the Play Store / App Store with all Expo SDK native modules pre-built in. You only send JS, so there's <b>no Android Studio needed</b>. Limitation: you can't add custom native code. Each Expo Go version supports one SDK.</p></div>
+          <div class="card"><h4>Development build</h4><p>Your own version of "Expo Go" that includes any native library, for example Google Mobile Ads. Built with <code>eas build --profile development</code> or <code>npx expo run:android</code>.</p></div>
+        </div>
+
+        <div class="callout warn"><strong>⚠ SDK version must match Expo Go</strong>This project is on <b>SDK 52</b>. The Play Store Expo Go always targets the <i>latest</i> SDK. On Android, download the matching Expo Go from <a href="https://expo.dev/go" target="_blank" rel="noopener">expo.dev/go</a> by selecting SDK 52. iOS can't install old Expo Go versions, so use a development build or the web or Android path.</div>
+
+        <h3>The exact configuration we use (same as HalcyonNest)</h3>
+        <script type="text/x-snippet" data-lang="json" data-title="package.json (core)">
+          {
+            "main": "index.js",
+            "scripts": {
+              "start": "expo start",
+              "android": "expo start --android",
+              "ios": "expo start --ios",
+              "web": "expo start --web"
+            },
+            "dependencies": {
+              "expo": "~52.0.32",
+              "expo-status-bar": "~2.0.1",
+              "react": "18.3.1",
+              "react-dom": "18.3.1",
+              "react-native": "0.76.7",
+              "react-native-web": "~0.19.13",
+              "@expo/metro-runtime": "~4.0.1",
+              "@react-navigation/native": "^7.0.14",
+              "@react-navigation/stack": "^7.1.1",
+              "react-native-gesture-handler": "~2.20.2",
+              "react-native-reanimated": "~3.16.1",
+              "react-native-safe-area-context": "4.12.0",
+              "react-native-screens": "~4.4.0",
+              "axios": "^1.7.9"
+            },
+            "devDependencies": { "@babel/core": "^7.20.0" }
+          }
+        </script>
+        <p style="font-size:.9rem;color:var(--muted)">The four native libraries above use the versions <b>Expo SDK 52 is tested with</b> (from <code>expo/bundledNativeModules.json</code>). Always add native libraries with <code>npx expo install &lt;pkg&gt;</code> so Expo picks the compatible version.</p>
+      </section>
+
+      <!-- 3. SETUP -->
+      <section class="topic" id="u4-setup" data-title="Project setup & emulator">
+        <h2>Setting up a project with Expo + emulator installation</h2>
+        <h3>Step 1 — Install the tools</h3>
+        <table>
+          <tr><th>Tool</th><th>Why</th><th>Get it</th></tr>
+          <tr><td>Node.js 20 or 22 LTS</td><td>Runs Expo CLI, Metro, npm</td><td><code>winget install OpenJS.NodeJS.LTS</code></td></tr>
+          <tr><td>Git</td><td>Version control (create-expo-app initialises a repo)</td><td><code>winget install Git.Git</code></td></tr>
+          <tr><td>VS Code</td><td>Editor + "Expo Tools" and "ES7+ React snippets" extensions</td><td><code>winget install Microsoft.VisualStudioCode</code></td></tr>
+          <tr><td>Expo Go (SDK 52)</td><td>Run the app on your phone</td><td><a href="https://expo.dev/go" target="_blank" rel="noopener">expo.dev/go</a></td></tr>
+          <tr><td>Android Studio <i>(optional)</i></td><td>Android Emulator + SDK for <code>run:android</code></td><td><a href="https://developer.android.com/studio" target="_blank" rel="noopener">developer.android.com/studio</a></td></tr>
+        </table>
+
+        <h3>Step 2 — Create the project with the SDK 52 template</h3>
+        <script type="text/x-terminal" data-title="Create project">
+          $ node -v
+          v22.12.0
+          $ npx create-expo-app@latest ShopLite --template blank@sdk-52
+          Creating an Expo project using the blank@sdk-52 template.
+          ✔ Downloaded and extracted project files.
+          ✔ Installed JavaScript dependencies.
+          ✅ Your project is ready!
+          To run your project, navigate to the directory and run one of the following npm commands.
+          - cd ShopLite
+          - npm run android
+          - npm run ios # you need to use macOS to build the iOS project
+          - npm run web
+          $ cd ShopLite
+          $ npx expo install react-dom react-native-web @expo/metro-runtime
+          › Installing 3 SDK 52.0.0 compatible native modules using npm
+          added 31 packages, and audited 712 packages in 9s
+          ✔ found 0 vulnerabilities
+        </script>
+
+        <h3>Step 3 — Start the dev server and open on your phone</h3>
+        <script type="text/x-terminal" data-title="Start Metro">
+          $ npx expo start
+          Starting project at C:\Projects\ShopLite
+          Starting Metro Bundler
+          [QR]
+          › Metro waiting on exp://192.168.1.11:8081
+          › Scan the QR code above with Expo Go (Android) or the Camera app (iOS)
+          › Web is waiting on http://localhost:8081
+          › Using Expo Go
+          › Press s │ switch to development build
+          › Press a │ open Android
+          › Press w │ open web
+          › Press j │ open debugger
+          › Press r │ reload app
+          › Press m │ toggle menu
+          Logs for your project will appear below.
+          Android Bundled 1834ms index.js (612 modules)
+        </script>
+
+        <h3>Step 4 — Android Emulator (optional, needs ~8 GB RAM)</h3>
+        <div class="diagram">
+          <div class="flow">
+            <div class="node c1">Install Android Studio</div><div class="arr">→</div>
+            <div class="node c2">SDK Manager<small>Android 14 (API 34) SDK + Platform-Tools</small></div><div class="arr">→</div>
+            <div class="node c3">Device Manager<small>Create Virtual Device → Pixel 7</small></div><div class="arr">→</div>
+            <div class="node c4">Set ANDROID_HOME<small>+ add platform-tools to PATH</small></div><div class="arr">→</div>
+            <div class="node c5">npx expo start → press a</div>
+          </div>
+          <p class="cap">Fig 4.3 — Emulator installation flow</p>
+        </div>
+        <script type="text/x-terminal" data-title="Set ANDROID_HOME (Windows PowerShell)">
+          $ setx ANDROID_HOME "$env:LOCALAPPDATA\Android\Sdk"
+          SUCCESS: Specified value was saved.
+          $ setx PATH "$env:PATH;$env:LOCALAPPDATA\Android\Sdk\platform-tools"
+          SUCCESS: Specified value was saved.
+          # open a NEW terminal, start the emulator from Device Manager, then:
+          $ adb devices
+          List of devices attached
+          emulator-5554   device
+        </script>
+        <div class="callout"><strong>Phone can't connect?</strong>Phone and laptop must share one Wi-Fi network and VPN must be off. Allow <b>Node.js</b> through Windows Firewall. As a last resort, <code>npx expo start --tunnel</code> works across networks but needs internet access.</div>
+      </section>
+
+      <!-- 4. CLI -->
+      <section class="topic" id="u4-cli" data-title="CLI commands: Web, Android, iOS">
+        <h2>CLI commands — Web, Android &amp; iOS</h2>
+        <table>
+          <tr><th>Command</th><th>What it does</th></tr>
+          <tr><td><code>npx expo start</code></td><td>Start Metro dev server + QR code (Expo Go)</td></tr>
+          <tr><td><code>npx expo start --android</code> / <code>npm run android</code></td><td>Start and open on emulator / USB device</td></tr>
+          <tr><td><code>npx expo start --ios</code></td><td>Start and open the iOS Simulator (macOS + Xcode)</td></tr>
+          <tr><td><code>npx expo start --web</code></td><td>Run in the browser via react-native-web</td></tr>
+          <tr><td><code>npx expo start --tunnel</code></td><td>Share over the internet (different networks)</td></tr>
+          <tr><td><code>npx expo start -c</code></td><td>Clear the Metro cache (fixes "stale bundle" weirdness)</td></tr>
+          <tr><td><code>npx expo start --port 8082</code></td><td>Use another port if 8081 is busy</td></tr>
+          <tr><td><code>npx expo install &lt;pkg&gt;</code></td><td>Install an SDK-compatible version of a library</td></tr>
+          <tr><td><code>npx expo install --check</code></td><td>Find and fix version mismatches</td></tr>
+          <tr><td><code>npx expo-doctor</code></td><td>Diagnose project configuration problems</td></tr>
+          <tr><td><code>npx expo prebuild</code></td><td>Generate native <code>android/</code> and <code>ios/</code> folders</td></tr>
+          <tr><td><code>npx expo run:android</code></td><td>Compile a native debug build locally (needs Android Studio)</td></tr>
+          <tr><td><code>npx expo export --platform web</code></td><td>Build static web output in <code>dist/</code></td></tr>
+        </table>
+        <h3>Keyboard shortcuts while Metro is running</h3>
+        <div class="grid3">
+          <div class="card"><b>a</b> open Android</div><div class="card"><b>i</b> open iOS simulator</div><div class="card"><b>w</b> open web</div>
+          <div class="card"><b>r</b> reload app</div><div class="card"><b>m</b> toggle dev menu</div><div class="card"><b>j</b> open React Native DevTools</div>
+          <div class="card"><b>s</b> switch Expo Go ↔ dev build</div><div class="card"><b>shift+a</b> pick an emulator</div><div class="card"><b>?</b> show all commands</div>
+        </div>
+        <script type="text/x-terminal" data-title="Run on web and check the project">
+          $ npx expo start --web
+          Starting Metro Bundler
+          › Web is waiting on http://localhost:8081
+          Web Bundled 2210ms index.js (498 modules)
+          $ npx expo install --check
+          ✔ Dependencies are up to date
+          $ npx expo-doctor
+          ✔ Check package.json for common issues
+          ✔ Check Expo config (app.json/ app.config.js) schema
+          ✔ Check dependencies for packages that should not be installed directly
+          Didn't find any issues with the project!
+        </script>
+      </section>
+
+      <!-- 5. STRUCTURE -->
+      <section class="topic" id="u4-structure" data-title="Project structure & entry point">
+        <h2>Project structure &amp; how the app boots</h2>
+        <div class="grid2">
+          <div class="diagram">
+<pre class="tree">ShopLite/
+├── <span class="hl">index.js</span>         <span class="cm">← entry: registerRootComponent(App)</span>
+├── <span class="hl">App.js</span>           <span class="cm">← root component (navigation lives here)</span>
+├── <span class="hl">app.json</span>         <span class="cm">← name, icon, splash, newArchEnabled, plugins</span>
+├── package.json     <span class="cm">← dependencies + scripts</span>
+├── assets/          <span class="cm">← icon.png, splash-icon.png, images</span>
+├── db.json          <span class="cm">← json-server mock data (lab)</span>
+└── src/
+    ├── api/         <span class="cm">← axios client + API calls</span>
+    ├── components/  <span class="cm">← reusable UI (Button, Card)</span>
+    ├── context/     <span class="cm">← AuthContext (useContext)</span>
+    ├── screens/     <span class="cm">← Login, Dashboard, Details</span>
+    └── theme.js     <span class="cm">← colors, spacing</span></pre>
+            <p class="cap">Fig 4.4 — Recommended folder layout</p>
+          </div>
+          <div class="diagram">
+            <div class="flow v">
+              <div class="node c1">Expo Go / native app starts</div><div class="arr">↓</div>
+              <div class="node c2">index.js<small>registerRootComponent(App)</small></div><div class="arr">↓</div>
+              <div class="node c3">App.js<small>&lt;NavigationContainer&gt;</small></div><div class="arr">↓</div>
+              <div class="node c4">Stack.Navigator<small>initialRouteName="Login"</small></div><div class="arr">↓</div>
+              <div class="node c5">LoginScreen<small>View → Text, TextInput, Pressable</small></div>
+            </div>
+            <p class="cap">Fig 4.5 — Boot sequence (same as HalcyonNest)</p>
+          </div>
+        </div>
+        <script type="text/x-snippet" data-lang="js" data-title="index.js">
+          import { registerRootComponent } from 'expo';
+          import App from './App';
+
+          registerRootComponent(App);
+        </script>
+        <script type="text/x-snippet" data-lang="json" data-title="app.json">
+          {
+            "expo": {
+              "name": "ShopLite",
+              "slug": "shoplite",
+              "version": "1.0.0",
+              "orientation": "portrait",
+              "icon": "./assets/icon.png",
+              "userInterfaceStyle": "light",
+              "newArchEnabled": true,
+              "splash": { "image": "./assets/splash-icon.png", "resizeMode": "contain", "backgroundColor": "#ffffff" },
+              "ios": { "supportsTablet": true },
+              "android": {
+                "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#ffffff" },
+                "package": "com.college.shoplite"
+              },
+              "web": { "favicon": "./assets/favicon.png" }
+            }
+          }
+        </script>
+      </section>
+
+      <!-- 6. CORE COMPONENTS -->
+      <section class="topic" id="u4-core" data-title="Core components">
+        <h2>Core components — View, Text, Image, Pressable (and friends)</h2>
+        <p class="lead">There is no <code>&lt;div&gt;</code> or <code>&lt;p&gt;</code> in React Native. You use cross-platform <b>core components</b> that map to native widgets.</p>
+        <table>
+          <tr><th>RN component</th><th>Android</th><th>iOS</th><th>Web analogy</th><th>Use for</th></tr>
+          <tr><td><code>&lt;View&gt;</code></td><td>ViewGroup</td><td>UIView</td><td>&lt;div&gt;</td><td>Layout container (Flexbox)</td></tr>
+          <tr><td><code>&lt;Text&gt;</code></td><td>TextView</td><td>UILabel</td><td>&lt;p&gt;/&lt;span&gt;</td><td><b>All</b> text must be inside Text</td></tr>
+          <tr><td><code>&lt;Image&gt;</code></td><td>ImageView</td><td>UIImageView</td><td>&lt;img&gt;</td><td>Local <code>require()</code> or remote <code>{ uri }</code></td></tr>
+          <tr><td><code>&lt;Pressable&gt;</code></td><td colspan="2">Touchable native view</td><td>&lt;button&gt;</td><td>Any tappable area (modern API)</td></tr>
+          <tr><td><code>&lt;TextInput&gt;</code></td><td>EditText</td><td>UITextField</td><td>&lt;input&gt;</td><td>Forms</td></tr>
+          <tr><td><code>&lt;ScrollView&gt;</code></td><td>ScrollView</td><td>UIScrollView</td><td>overflow:auto</td><td>Small scrollable content</td></tr>
+          <tr><td><code>&lt;FlatList&gt;</code></td><td colspan="2">Virtualized list</td><td>—</td><td>Long lists (renders only visible rows)</td></tr>
+        </table>
+        <div class="diagram">
+          <div class="flow v">
+            <div class="node c1">&lt;View style=container&gt;</div>
+            <div class="arr">↓ children</div>
+            <div class="flow">
+              <div class="node c2">&lt;Image source={{uri}} /&gt;</div>
+              <div class="node c2">&lt;Text&gt;Title&lt;/Text&gt;</div>
+              <div class="node c2">&lt;TextInput /&gt;</div>
+              <div class="node c3">&lt;Pressable onPress&gt;<small>&lt;Text&gt;Buy&lt;/Text&gt;</small></div>
+            </div>
+          </div>
+          <p class="cap">Fig 4.6 — A screen is a tree of components. Text can't sit directly inside a View without a &lt;Text&gt;.</p>
+        </div>
+        <script type="text/x-snippet" data-live data-title="CoreComponents.js">
+          import React, { useState } from 'react';
+          import { View, Text, Image, Pressable, TextInput, StyleSheet } from 'react-native';
+
+          export default function App() {
+            const [name, setName] = useState('');
+            const [likes, setLikes] = useState(0);
+
+            return (
+              <View style={styles.container}>
+                <Image
+                  source={{ uri: 'https://reactnative.dev/img/tiny_logo.png' }}
+                  style={styles.logo}
+                />
+                <Text style={styles.title}>Hello{name ? `, ${name}` : ''} 👋</Text>
+                <Text style={styles.subtitle}>
+                  This is a <Text style={styles.bold}>native</Text> screen.
+                </Text>
+
+                <TextInput
+                  style={styles.input}
+                  placeholder="Type your name"
+                  value={name}
+                  onChangeText={setName}
+                />
+
+                <Pressable
+                  onPress={() => setLikes(likes + 1)}
+                  style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+                >
+                  <Text style={styles.buttonText}>❤ Like ({likes})</Text>
+                </Pressable>
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: '#E3F2FD' },
+            logo: { width: 64, height: 64, marginBottom: 12 },
+            title: { fontSize: 26, fontWeight: 'bold', color: '#002B5B' },
+            subtitle: { fontSize: 15, color: '#334155', marginVertical: 8 },
+            bold: { fontWeight: 'bold', color: '#00509E' },
+            input: { width: '100%', borderWidth: 1, borderColor: '#00509E', borderRadius: 8, padding: 10, backgroundColor: '#fff', marginVertical: 12 },
+            button: { backgroundColor: '#00509E', paddingVertical: 12, paddingHorizontal: 24, borderRadius: 8 },
+            buttonPressed: { backgroundColor: '#002B5B', transform: [{ scale: 0.97 }] },
+            buttonText: { color: '#fff', fontWeight: '600', fontSize: 16 },
+          });
+        </script>
+        <h3>Lists: ScrollView vs FlatList</h3>
+        <script type="text/x-snippet" data-live data-title="ProductList.js">
+          import React from 'react';
+          import { View, Text, FlatList, StyleSheet } from 'react-native';
+
+          const products = Array.from({ length: 50 }, (_, i) => ({
+            id: String(i + 1),
+            title: `Product ${i + 1}`,
+            price: 199 + i * 25,
+          }));
+
+          const ProductRow = ({ item }) => (
+            <View style={styles.row}>
+              <Text style={styles.title}>{item.title}</Text>
+              <Text style={styles.price}>₹{item.price}</Text>
+            </View>
+          );
+
+          export default function App() {
+            return (
+              <FlatList
+                data={products}
+                keyExtractor={(item) => item.id}
+                renderItem={({ item }) => <ProductRow item={item} />}
+                ItemSeparatorComponent={() => <View style={styles.separator} />}
+                ListHeaderComponent={<Text style={styles.header}>🛒 50 products</Text>}
+              />
+            );
+          }
+
+          const styles = StyleSheet.create({
+            header: { fontSize: 20, fontWeight: 'bold', padding: 16, backgroundColor: '#E3F2FD' },
+            row: { flexDirection: 'row', justifyContent: 'space-between', padding: 16 },
+            title: { fontSize: 16 },
+            price: { fontSize: 16, fontWeight: '600', color: '#00509E' },
+            separator: { height: 1, backgroundColor: '#e2e8f0' },
+          });
+        </script>
+        <div class="callout"><strong>Rule of thumb</strong>Use <code>ScrollView</code> for a short, fixed amount of content like a form. Use <code>FlatList</code> for data lists, because it only renders the rows on screen. Always give each item a stable <code>keyExtractor</code>.</div>
+      </section>
+
+      <!-- 7. EVENTS -->
+      <section class="topic" id="u4-events" data-title="Event handling">
+        <h2>Event handling</h2>
+        <p class="lead">Events are props that take functions, like in React for the web, but with touch-specific names. By convention, name handlers <code>handleXxx</code> and pass them as <code>onXxx</code>.</p>
+        <table>
+          <tr><th>Event prop</th><th>Component</th><th>Fires when</th></tr>
+          <tr><td><code>onPress</code></td><td>Pressable, Button, Text</td><td>Tap completed (press in + out inside the element)</td></tr>
+          <tr><td><code>onPressIn / onPressOut</code></td><td>Pressable</td><td>Finger down / finger up</td></tr>
+          <tr><td><code>onLongPress</code></td><td>Pressable</td><td>Held ≥ 500 ms (<code>delayLongPress</code>)</td></tr>
+          <tr><td><code>onChangeText</code></td><td>TextInput</td><td>Every keystroke → new string</td></tr>
+          <tr><td><code>onSubmitEditing</code></td><td>TextInput</td><td>Enter / "Done" pressed on keyboard</td></tr>
+          <tr><td><code>onScroll / onEndReached</code></td><td>ScrollView / FlatList</td><td>Scrolling / near the end (infinite scroll)</td></tr>
+          <tr><td><code>onValueChange</code></td><td>Switch</td><td>Toggle flipped</td></tr>
+        </table>
+        <h3>The Pressable lifecycle</h3>
+        <div class="diagram">
+          <div class="flow">
+            <div class="node c1">👆 Touch down</div><div class="arr">→</div>
+            <div class="node c2">onPressIn</div><div class="arr">→<small>held ≥ 500ms?</small></div>
+            <div class="node c4">onLongPress<small>(if held)</small></div><div class="arr">→</div>
+            <div class="node c1">☝ Release</div><div class="arr">→</div>
+            <div class="node c2">onPressOut</div><div class="arr">→</div>
+            <div class="node c3">onPress<small>(only if not long-pressed &amp; finger still inside)</small></div>
+          </div>
+          <p class="cap">Fig 4.7 — Order of Pressable callbacks</p>
+        </div>
+        <div class="lab presslab">
+          <div class="lab-title">Try it: tap, hold, or drag your finger off the button</div>
+          <button class="press-target" aria-label="Pressable demo button">Press me (tap / long-press / slide off)</button>
+          <div class="logbox" style="margin-top:.8rem" aria-live="polite"></div>
+        </div>
+        <script type="text/x-snippet" data-live data-title="EventHandling.js">
+          import React, { useState } from 'react';
+          import { View, Text, TextInput, Pressable, Switch, StyleSheet } from 'react-native';
+
+          export default function App() {
+            const [todo, setTodo] = useState('');
+            const [todos, setTodos] = useState(['Learn View & Text']);
+            const [isDone, setIsDone] = useState(false);
+
+            const handleAddTodo = () => {
+              if (!todo.trim()) return;
+              setTodos([...todos, todo.trim()]);
+              setTodo('');
+              console.log('Added:', todo);
+            };
+
+            const handleLongPress = (item) => {
+              setTodos(todos.filter((t) => t !== item));
+              console.log('Deleted with long press:', item);
+            };
+
+            return (
+              <View style={styles.container}>
+                <Text style={styles.title}>📝 Todo (tap = log, long-press = delete)</Text>
+                <View style={styles.row}>
+                  <TextInput
+                    style={styles.input}
+                    value={todo}
+                    onChangeText={setTodo}
+                    onSubmitEditing={handleAddTodo}
+                    placeholder="New task, press Enter"
+                  />
+                  <Pressable style={styles.add} onPress={handleAddTodo}>
+                    <Text style={styles.addText}>Add</Text>
+                  </Pressable>
+                </View>
+                {todos.map((item) => (
+                  <Pressable
+                    key={item}
+                    onPress={() => console.log('Tapped:', item)}
+                    onLongPress={() => handleLongPress(item)}
+                    style={({ pressed }) => [styles.item, pressed && { backgroundColor: '#BFDBFE' }]}
+                  >
+                    <Text style={isDone && styles.done}>{item}</Text>
+                  </Pressable>
+                ))}
+                <View style={[styles.row, { marginTop: 16 }]}>
+                  <Text>Mark all done </Text>
+                  <Switch value={isDone} onValueChange={setIsDone} />
+                </View>
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            container: { flex: 1, padding: 16, backgroundColor: '#F8FAFC' },
+            title: { fontSize: 17, fontWeight: 'bold', marginBottom: 12 },
+            row: { flexDirection: 'row', alignItems: 'center' },
+            input: { flex: 1, borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 8, padding: 10, backgroundColor: '#fff' },
+            add: { marginLeft: 8, backgroundColor: '#00509E', padding: 12, borderRadius: 8 },
+            addText: { color: '#fff', fontWeight: '600' },
+            item: { padding: 14, backgroundColor: '#fff', borderRadius: 8, marginTop: 8, borderWidth: 1, borderColor: '#E2E8F0' },
+            done: { textDecorationLine: 'line-through', color: '#94A3B8' },
+          });
+        </script>
+      </section>
+
+      <!-- 8. STYLESHEET -->
+      <section class="topic" id="u4-style" data-title="StyleSheet">
+        <h2>StyleSheet — styling without CSS files</h2>
+        <p class="lead">Styles are plain JavaScript objects with camelCase keys. <code>StyleSheet.create()</code> groups them, validates property names in development, and keeps JSX readable.</p>
+        <div class="grid2">
+          <div class="card"><h4>CSS on the web</h4><ul><li><code>background-color: #fff;</code></li><li>Units: px, rem, %, vh</li><li>Cascade + inheritance everywhere</li><li>Selectors, classes, media queries</li><li>Default <code>flex-direction: row</code></li></ul></div>
+          <div class="card"><h4>React Native styles</h4><ul><li><code>backgroundColor: '#fff'</code></li><li>Unitless numbers = density-independent pixels (dp), or <code>'50%'</code></li><li><b>No cascade</b>. Only nested <code>&lt;Text&gt;</code> inherits text styles</li><li>No selectors. Pass styles via the <code>style</code> prop</li><li>Default <code>flexDirection: 'column'</code></li></ul></div>
+        </div>
+        <h3>Style arrays &amp; conditional styles</h3>
+        <p><code>style={[styles.base, isActive &amp;&amp; styles.active, { marginTop: 8 }]}</code>. Later items override earlier ones, and falsy values are ignored.</p>
+        <script type="text/x-snippet" data-live data-title="Styling.js">
+          import React, { useState } from 'react';
+          import { View, Text, Pressable, StyleSheet } from 'react-native';
+
+          const plans = ['Basic', 'Standard', 'Premium'];
+
+          export default function App() {
+            const [selected, setSelected] = useState('Standard');
+
+            return (
+              <View style={styles.container}>
+                <Text style={styles.heading}>Choose a policy plan</Text>
+                {plans.map((plan) => {
+                  const isSelected = plan === selected;
+                  return (
+                    <Pressable
+                      key={plan}
+                      onPress={() => setSelected(plan)}
+                      style={[styles.card, isSelected && styles.cardSelected]}
+                    >
+                      <Text style={[styles.plan, isSelected && styles.planSelected]}>{plan}</Text>
+                      <Text style={styles.caption}>{isSelected ? '✓ Selected' : 'Tap to select'}</Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            container: { flex: 1, padding: 20, backgroundColor: '#F1F5F9' },
+            heading: { fontSize: 22, fontWeight: '700', marginBottom: 16, color: '#0F172A' },
+            card: {
+              backgroundColor: '#fff',
+              padding: 18,
+              borderRadius: 14,
+              marginBottom: 12,
+              borderWidth: 2,
+              borderColor: 'transparent',
+              shadowColor: '#000',
+              shadowOffset: { width: 0, height: 2 },
+              shadowOpacity: 0.1,
+              shadowRadius: 6,
+              elevation: 3,
+            },
+            cardSelected: { borderColor: '#00509E', backgroundColor: '#E3F2FD' },
+            plan: { fontSize: 18, fontWeight: '600', color: '#334155' },
+            planSelected: { color: '#00509E' },
+            caption: { marginTop: 4, color: '#64748B' },
+          });
+        </script>
+        <div class="callout"><strong>Shadows are platform-specific</strong>iOS uses <code>shadowColor / shadowOffset / shadowOpacity / shadowRadius</code>. Android uses <code>elevation</code>. Write both, as HalcyonNest's <code>login.js</code> does.</div>
+      </section>
+
+      <!-- 9. FLEX -->
+      <section class="topic" id="u4-flex" data-title="Flex & Layout">
+        <h2>Flexbox &amp; layout</h2>
+        <p class="lead">Every <code>View</code> is a flex container, and the Yoga layout engine computes positions. Know two axes and five properties, and you can build any screen.</p>
+        <div class="diagram">
+          <svg class="dia" viewBox="0 0 760 250" role="img" aria-label="Main and cross axis for column and row">
+            <rect class="box" x="20" y="20" width="330" height="210" rx="12"/>
+            <text x="35" y="45">flexDirection: 'column'  (RN default)</text>
+            <line class="acc" x1="185" y1="60" x2="185" y2="215" marker-end="url(#arrow)"/>
+            <text x="195" y="140">main axis → justifyContent</text>
+            <line class="acc2" x1="40" y1="200" x2="330" y2="200" marker-end="url(#arrow2)"/>
+            <text x="40" y="222" class="muted">cross axis → alignItems</text>
+            <rect x="150" y="70" width="70" height="30" rx="6" fill="#61dafb"/><rect x="150" y="105" width="70" height="30" rx="6" fill="#a78bfa"/><rect x="150" y="140" width="70" height="30" rx="6" fill="#34d399"/>
+            <rect class="box" x="410" y="20" width="330" height="210" rx="12"/>
+            <text x="425" y="45">flexDirection: 'row'</text>
+            <line class="acc" x1="430" y1="125" x2="725" y2="125" marker-end="url(#arrow)"/>
+            <text x="470" y="200">main axis → justifyContent</text>
+            <line class="acc2" x1="720" y1="55" x2="720" y2="215" marker-end="url(#arrow2)"/>
+            <text x="560" y="222" class="muted">cross axis → alignItems</text>
+            <rect x="450" y="80" width="60" height="30" rx="6" fill="#61dafb"/><rect x="520" y="80" width="60" height="30" rx="6" fill="#a78bfa"/><rect x="590" y="80" width="60" height="30" rx="6" fill="#34d399"/>
+          </svg>
+          <p class="cap">Fig 4.8 — justifyContent works along the main axis, alignItems along the cross axis</p>
+        </div>
+        <div class="lab flexlab">
+          <div class="lab-title">Flexbox playground: change the values and watch the boxes move</div>
+          <div class="controls">
+            <label>flexDirection<select name="flexDirection"><option>column</option><option>row</option><option>column-reverse</option><option>row-reverse</option></select></label>
+            <label>justifyContent<select name="justifyContent"><option>flex-start</option><option>center</option><option>flex-end</option><option>space-between</option><option>space-around</option><option>space-evenly</option></select></label>
+            <label>alignItems<select name="alignItems"><option>stretch</option><option>flex-start</option><option>center</option><option>flex-end</option></select></label>
+            <label>flexWrap<select name="flexWrap"><option>nowrap</option><option>wrap</option></select></label>
+            <label>box 1 flex<select name="firstFlex"><option>0</option><option>1</option><option>2</option></select></label>
+            <label>box 3 alignSelf<select name="alignSelf"><option>auto</option><option>flex-start</option><option>center</option><option>flex-end</option><option>stretch</option></select></label>
+          </div>
+          <div class="grid2">
+            <div>
+              <div class="flex-stage"><div class="flex-item">1</div><div class="flex-item">2</div><div class="flex-item">3</div><div class="flex-item">4</div><div class="flex-item">5</div></div>
+              <p style="font-size:.85rem;margin:.4rem 0 0"><span class="axis-main" style="color:var(--accent)"></span><br><span class="axis-cross" style="color:var(--accent2)"></span></p>
+            </div>
+            <div class="code-card" style="margin:0"><div class="code-head"><span class="file">📄 generated styles</span></div><pre><code class="flex-code"></code></pre></div>
+          </div>
+        </div>
+        <h3>Key layout facts</h3>
+        <ul>
+          <li><code>flex: 1</code> means "take all remaining space". The root screen usually has <code>flex: 1</code>.</li>
+          <li>Sizes: numbers in dp (<code>width: 100</code>), or percentages (<code>width: '50%'</code>).</li>
+          <li><code>position: 'absolute'</code> with <code>top/left/right/bottom</code> is relative to the parent. There is no <code>fixed</code>.</li>
+          <li><code>gap</code>, <code>rowGap</code>, <code>columnGap</code> are supported (RN 0.71+).</li>
+          <li>Responsive: <code>useWindowDimensions()</code> gives the live width and height, for example to switch to 2 columns on tablets.</li>
+        </ul>
+        <script type="text/x-snippet" data-live data-title="DashboardLayout.js">
+          import React from 'react';
+          import { View, Text, StyleSheet, useWindowDimensions } from 'react-native';
+
+          const metrics = [
+            { label: 'Orders', value: 128, color: '#61dafb' },
+            { label: 'Revenue', value: '₹1.8L', color: '#a78bfa' },
+            { label: 'Customers', value: 86, color: '#34d399' },
+            { label: 'Returns', value: 3, color: '#fbbf24' },
+          ];
+
+          export default function App() {
+            const { width } = useWindowDimensions();
+            const columns = width > 500 ? 4 : 2;
+
+            return (
+              <View style={styles.screen}>
+                <View style={styles.header}>
+                  <Text style={styles.hello}>Good morning, Asha</Text>
+                  <View style={styles.avatar}><Text style={styles.avatarText}>A</Text></View>
+                </View>
+                <View style={styles.grid}>
+                  {metrics.map((m) => (
+                    <View key={m.label} style={[styles.card, { width: `${100 / columns - 4}%`, borderTopColor: m.color }]}>
+                      <Text style={styles.value}>{m.value}</Text>
+                      <Text style={styles.label}>{m.label}</Text>
+                    </View>
+                  ))}
+                </View>
+                <View style={styles.footer}>
+                  <Text style={styles.footerText}>width = {Math.round(width)}dp → {columns} columns</Text>
+                </View>
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            screen: { flex: 1, backgroundColor: '#0F172A', padding: 16 },
+            header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 },
+            hello: { color: '#fff', fontSize: 20, fontWeight: '700' },
+            avatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: '#00509E', alignItems: 'center', justifyContent: 'center' },
+            avatarText: { color: '#fff', fontWeight: 'bold' },
+            grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 },
+            card: { backgroundColor: '#1E293B', borderRadius: 12, padding: 16, borderTopWidth: 4 },
+            value: { color: '#fff', fontSize: 24, fontWeight: '800' },
+            label: { color: '#94A3B8', marginTop: 4 },
+            footer: { marginTop: 'auto', alignItems: 'center' },
+            footerText: { color: '#64748B' },
+          });
+        </script>
+      </section>
+
+      <!-- 10. NAVIGATION -->
+      <section class="topic" id="u4-nav" data-title="Routes & Navigation">
+        <h2>Routes &amp; navigation (React Navigation 7)</h2>
+        <p class="lead">Mobile apps don't have URLs in an address bar. They have a <b>navigator</b> that keeps a <b>stack</b> of screens. HalcyonNest uses <code>@react-navigation/stack</code>.</p>
+        <script type="text/x-terminal" data-title="Install navigation">
+          $ npm install @react-navigation/native@^7.0.14 @react-navigation/stack@^7.1.1
+          added 9 packages in 4s
+          $ npx expo install react-native-screens react-native-safe-area-context react-native-gesture-handler
+          › Installing 3 SDK 52.0.0 compatible native modules using npm
+          > react-native-screens@~4.4.0  react-native-safe-area-context@4.12.0  react-native-gesture-handler@~2.20.2
+          ✔ added 3 packages
+        </script>
+        <div class="diagram">
+          <svg class="dia" viewBox="0 0 760 210" role="img" aria-label="Navigation stack push and pop">
+            <text x="20" y="25">Stack (top = visible screen)</text>
+            <rect class="box" x="30" y="140" width="160" height="40" rx="8"/><text x="70" y="165">Login</text>
+            <line class="acc" x1="200" y1="150" x2="270" y2="150" marker-end="url(#arrow)"/><text x="196" y="138" class="muted">navigate('Dashboard')</text>
+            <rect class="box" x="280" y="140" width="160" height="40" rx="8"/><text x="320" y="165">Login</text>
+            <rect class="box" x="280" y="95" width="160" height="40" rx="8" style="stroke:#61dafb"/><text x="310" y="120">Dashboard</text>
+            <line class="acc" x1="450" y1="110" x2="520" y2="110" marker-end="url(#arrow)"/><text x="446" y="95" class="muted">navigate('Details', {id})</text>
+            <rect class="box" x="530" y="140" width="160" height="40" rx="8"/><text x="570" y="165">Login</text>
+            <rect class="box" x="530" y="95" width="160" height="40" rx="8"/><text x="560" y="120">Dashboard</text>
+            <rect class="box" x="530" y="50" width="160" height="40" rx="8" style="stroke:#a78bfa"/><text x="555" y="75">Details (id=2)</text>
+            <path class="acc2" d="M700,70 C745,70 745,115 700,115" marker-end="url(#arrow2)"/><text x="700" y="200" class="muted">goBack() pops the top</text>
+          </svg>
+          <p class="cap">Fig 4.9 — navigate pushes a screen, goBack pops it, route.params passes data</p>
+        </div>
+        <table>
+          <tr><th>API</th><th>Meaning</th></tr>
+          <tr><td><code>navigation.navigate('Name', params)</code></td><td>Go to a screen (reuses it if it's already in the stack)</td></tr>
+          <tr><td><code>navigation.push('Name')</code></td><td>Always add a new copy on top</td></tr>
+          <tr><td><code>navigation.goBack()</code></td><td>Pop the current screen</td></tr>
+          <tr><td><code>navigation.replace('Name')</code></td><td>Swap the current screen, so the user can't go back (e.g. after login)</td></tr>
+          <tr><td><code>route.params</code></td><td>Read data passed to this screen</td></tr>
+          <tr><td><code>options={{ title, headerShown }}</code></td><td>Configure the header per screen</td></tr>
+        </table>
+        <script type="text/x-snippet" data-live data-title="App.js (navigation)">
+          import 'react-native-gesture-handler';
+          import React from 'react';
+          import { View, Text, Pressable, StyleSheet } from 'react-native';
+          import { NavigationContainer } from '@react-navigation/native';
+          import { createStackNavigator } from '@react-navigation/stack';
+
+          const Stack = createStackNavigator();
+          const products = [{ id: 1, title: 'Earbuds', price: 1499 }, { id: 2, title: 'Smart Watch', price: 2999 }];
+
+          const HomeScreen = ({ navigation }) => (
+            <View style={styles.screen}>
+              <Text style={styles.h1}>Products</Text>
+              {products.map((p) => (
+                <Pressable key={p.id} style={styles.card} onPress={() => navigation.navigate('Details', { product: p })}>
+                  <Text style={styles.cardTitle}>{p.title}</Text>
+                  <Text>₹{p.price} ›</Text>
+                </Pressable>
+              ))}
+            </View>
+          );
+
+          const DetailsScreen = ({ route, navigation }) => {
+            const { product } = route.params;
+            return (
+              <View style={styles.screen}>
+                <Text style={styles.h1}>{product.title}</Text>
+                <Text style={styles.price}>₹{product.price}</Text>
+                <Pressable style={styles.button} onPress={() => navigation.goBack()}>
+                  <Text style={styles.buttonText}>Go back</Text>
+                </Pressable>
+              </View>
+            );
+          };
+
+          export default function App() {
+            return (
+              <NavigationContainer>
+                <Stack.Navigator
+                  initialRouteName="Home"
+                  screenOptions={{ headerStyle: { backgroundColor: '#00509E' }, headerTintColor: '#fff' }}
+                >
+                  <Stack.Screen name="Home" component={HomeScreen} options={{ title: 'ShopLite' }} />
+                  <Stack.Screen name="Details" component={DetailsScreen} options={({ route }) => ({ title: route.params.product.title })} />
+                </Stack.Navigator>
+              </NavigationContainer>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            screen: { flex: 1, padding: 16, backgroundColor: '#F8FAFC' },
+            h1: { fontSize: 24, fontWeight: 'bold', marginBottom: 12 },
+            card: { flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#fff', padding: 16, borderRadius: 10, marginBottom: 10, elevation: 2 },
+            cardTitle: { fontWeight: '600' },
+            price: { fontSize: 20, color: '#00509E', marginBottom: 24 },
+            button: { backgroundColor: '#00509E', padding: 14, borderRadius: 8, alignItems: 'center' },
+            buttonText: { color: '#fff', fontWeight: '600' },
+          });
+        </script>
+        <h3>The authentication flow pattern</h3>
+        <div class="diagram">
+          <div class="flow">
+            <div class="node c1">App starts</div><div class="arr">→</div>
+            <div class="node c2">user in AuthContext?</div>
+            <div class="arr">→<small>no</small></div><div class="node c5">Auth stack<small>Login, Signup</small></div>
+            <div class="arr">/<small>yes</small></div><div class="node c3">App stack<small>Dashboard, Details</small></div>
+          </div>
+          <p class="cap">Fig 4.10 — Render different screens based on login state, instead of calling navigate('Home') after login. This way Back can't return to the login screen.</p>
+        </div>
+      </section>
+
+      <!-- 11. HOOKS -->
+      <section class="topic" id="u4-hooks" data-title="Hooks: useState, useEffect, useContext">
+        <h2>Hooks — useState, useEffect, useContext</h2>
+        <p class="lead">Hooks let function components keep state and run side effects. Rules: call them <b>only at the top level</b> of a component or custom hook, never inside loops, conditions or nested functions.</p>
+
+        <h3>useState — memory for a component</h3>
+        <div class="diagram">
+          <div class="flow">
+            <div class="node c1">Render<small>const [count, setCount] = useState(0)</small></div><div class="arr">→</div>
+            <div class="node c2">User taps<small>onPress</small></div><div class="arr">→</div>
+            <div class="node c3">setCount(c =&gt; c + 1)<small>schedule update</small></div><div class="arr">→</div>
+            <div class="node c4">React re-renders<small>new count value</small></div><div class="arr">↺</div>
+          </div>
+          <p class="cap">Fig 4.11 — State update → re-render cycle. Never mutate state directly. Create new arrays/objects.</p>
+        </div>
+        <script type="text/x-snippet" data-live data-title="UseStateCart.js">
+          import React, { useState } from 'react';
+          import { View, Text, Pressable, StyleSheet } from 'react-native';
+
+          export default function App() {
+            const [quantity, setQuantity] = useState(1);
+            const [cart, setCart] = useState([]);
+            const price = 1499;
+
+            const handleAddToCart = () => {
+              setCart((current) => [...current, { id: Date.now(), quantity }]);
+              setQuantity(1);
+            };
+
+            const total = cart.reduce((sum, item) => sum + item.quantity * price, 0);
+
+            return (
+              <View style={styles.container}>
+                <Text style={styles.title}>Wireless Earbuds — ₹{price}</Text>
+                <View style={styles.stepper}>
+                  <Pressable style={styles.step} onPress={() => setQuantity((q) => Math.max(1, q - 1))}><Text style={styles.stepText}>−</Text></Pressable>
+                  <Text style={styles.qty}>{quantity}</Text>
+                  <Pressable style={styles.step} onPress={() => setQuantity((q) => q + 1)}><Text style={styles.stepText}>+</Text></Pressable>
+                </View>
+                <Pressable style={styles.button} onPress={handleAddToCart}>
+                  <Text style={styles.buttonText}>Add to cart</Text>
+                </Pressable>
+                <Text style={styles.summary}>🛒 {cart.length} line(s) · Total ₹{total}</Text>
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            container: { flex: 1, justifyContent: 'center', padding: 24 },
+            title: { fontSize: 20, fontWeight: '700', textAlign: 'center' },
+            stepper: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginVertical: 20 },
+            step: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#E3F2FD', alignItems: 'center', justifyContent: 'center' },
+            stepText: { fontSize: 22, color: '#00509E' },
+            qty: { fontSize: 24, marginHorizontal: 24, fontWeight: '700' },
+            button: { backgroundColor: '#00509E', padding: 14, borderRadius: 10, alignItems: 'center' },
+            buttonText: { color: '#fff', fontWeight: '700' },
+            summary: { textAlign: 'center', marginTop: 16, color: '#475569' },
+          });
+        </script>
+
+        <h3>useEffect — side effects (API calls, timers, subscriptions)</h3>
+        <div class="diagram">
+          <svg class="dia" viewBox="0 0 760 170" role="img" aria-label="useEffect timeline">
+            <line class="line" x1="30" y1="80" x2="730" y2="80" marker-end="url(#arrowm)"/>
+            <circle cx="90" cy="80" r="9" fill="#61dafb"/><text x="55" y="60">Mount</text><text x="40" y="110" class="muted">effect runs</text>
+            <circle cx="300" cy="80" r="9" fill="#a78bfa"/><text x="250" y="60">deps changed</text><text x="225" y="110" class="muted">cleanup → effect runs</text>
+            <circle cx="480" cy="80" r="9" fill="#9aa6cf"/><text x="430" y="60">re-render</text><text x="415" y="110" class="muted">same deps → skipped</text>
+            <circle cx="670" cy="80" r="9" fill="#f87171"/><text x="635" y="60">Unmount</text><text x="625" y="110" class="muted">cleanup runs</text>
+            <text x="30" y="150" class="muted">useEffect(() =&gt; { subscribe(); return () =&gt; unsubscribe(); }, [deps])</text>
+          </svg>
+          <p class="cap">Fig 4.12 — When an effect and its cleanup run</p>
+        </div>
+        <table>
+          <tr><th>Dependency array</th><th>Effect runs</th><th>Typical use</th></tr>
+          <tr><td><i>omitted</i></td><td>after every render</td><td>rarely needed</td></tr>
+          <tr><td><code>[]</code></td><td>once after first render</td><td>initial API fetch</td></tr>
+          <tr><td><code>[userId]</code></td><td>first render + whenever userId changes</td><td>refetch on param change</td></tr>
+        </table>
+        <script type="text/x-snippet" data-live data-title="UseEffectFetch.js">
+          import React, { useEffect, useState } from 'react';
+          import { View, Text, ActivityIndicator, Pressable, StyleSheet } from 'react-native';
+          import axios from 'axios';
+
+          export default function App() {
+            const [products, setProducts] = useState([]);
+            const [isLoading, setIsLoading] = useState(true);
+            const [seconds, setSeconds] = useState(0);
+            const [category, setCategory] = useState('Audio');
+
+            useEffect(() => {
+              const timer = setInterval(() => setSeconds((s) => s + 1), 1000);
+              return () => clearInterval(timer);
+            }, []);
+
+            useEffect(() => {
+              setIsLoading(true);
+              axios
+                .get('http://localhost:3000/products', { params: { category } })
+                .then((response) => setProducts(response.data))
+                .finally(() => setIsLoading(false));
+            }, [category]);
+
+            return (
+              <View style={styles.container}>
+                <Text style={styles.timer}>⏱ On screen for {seconds}s</Text>
+                <View style={styles.tabs}>
+                  {['Audio', 'Wearables', 'Accessories'].map((c) => (
+                    <Pressable key={c} onPress={() => setCategory(c)} style={[styles.tab, c === category && styles.tabActive]}>
+                      <Text style={c === category && { color: '#fff' }}>{c}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+                {isLoading ? (
+                  <ActivityIndicator size="large" color="#00509E" />
+                ) : (
+                  products.map((p) => <Text key={p.id} style={styles.item}>• {p.title} — ₹{p.price}</Text>)
+                )}
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            container: { flex: 1, padding: 20 },
+            timer: { color: '#64748B', marginBottom: 12 },
+            tabs: { flexDirection: 'row', gap: 8, marginBottom: 16 },
+            tab: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 20, backgroundColor: '#E2E8F0' },
+            tabActive: { backgroundColor: '#00509E' },
+            item: { fontSize: 16, paddingVertical: 6 },
+          });
+        </script>
+        <p style="font-size:.9rem;color:var(--muted)">In the playground, <code>axios</code> talks to a built-in mock json-server with <code>/products</code>, <code>/users</code> and <code>/metrics</code>. Network lines appear in purple in the console.</p>
+
+        <h3>useContext — share data without prop drilling</h3>
+        <div class="diagram">
+          <div class="grid2">
+            <div>
+              <b>❌ Prop drilling</b>
+              <div class="flow v" style="margin-top:.5rem">
+                <div class="node">App (user)</div><div class="arr">↓ user</div><div class="node">Dashboard</div><div class="arr">↓ user</div><div class="node">Header</div><div class="arr">↓ user</div><div class="node c5">Avatar uses user</div>
+              </div>
+            </div>
+            <div>
+              <b>✅ Context</b>
+              <div class="flow v" style="margin-top:.5rem">
+                <div class="node c1">&lt;AuthContext.Provider value={{user}}&gt;</div><div class="arr">↓</div><div class="node">Dashboard</div><div class="arr">↓</div><div class="node">Header</div><div class="arr">↓</div><div class="node c3">Avatar: useContext(AuthContext)</div>
+              </div>
+            </div>
+          </div>
+          <p class="cap">Fig 4.13 — Context passes data straight to any component inside the Provider</p>
+        </div>
+        <script type="text/x-snippet" data-live data-title="ThemeContext.js">
+          import React, { createContext, useContext, useState } from 'react';
+          import { View, Text, Switch, StyleSheet } from 'react-native';
+
+          const ThemeContext = createContext(null);
+
+          const ThemeProvider = ({ children }) => {
+            const [isDark, setIsDark] = useState(false);
+            const colors = isDark
+              ? { background: '#0F172A', card: '#1E293B', text: '#F8FAFC' }
+              : { background: '#F8FAFC', card: '#FFFFFF', text: '#0F172A' };
+            return <ThemeContext.Provider value={{ isDark, setIsDark, colors }}>{children}</ThemeContext.Provider>;
+          };
+
+          const useTheme = () => useContext(ThemeContext);
+
+          const ThemeToggle = () => {
+            const { isDark, setIsDark, colors } = useTheme();
+            return (
+              <View style={styles.row}>
+                <Text style={{ color: colors.text }}>Dark mode</Text>
+                <Switch value={isDark} onValueChange={setIsDark} />
+              </View>
+            );
+          };
+
+          const ProfileCard = () => {
+            const { colors } = useTheme();
+            return (
+              <View style={[styles.card, { backgroundColor: colors.card }]}>
+                <Text style={[styles.name, { color: colors.text }]}>Asha</Text>
+                <Text style={{ color: colors.text }}>This card reads the theme from context. No props are passed down.</Text>
+              </View>
+            );
+          };
+
+          const Screen = () => {
+            const { colors } = useTheme();
+            return (
+              <View style={[styles.screen, { backgroundColor: colors.background }]}>
+                <ThemeToggle />
+                <ProfileCard />
+              </View>
+            );
+          };
+
+          export default function App() {
+            return (
+              <ThemeProvider>
+                <Screen />
+              </ThemeProvider>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            screen: { flex: 1, padding: 20 },
+            row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 },
+            card: { padding: 20, borderRadius: 14, elevation: 3 },
+            name: { fontSize: 22, fontWeight: '700', marginBottom: 6 },
+          });
+        </script>
+        <details><summary>Other hooks you'll meet: useRef, useMemo, useCallback, useReducer, custom hooks</summary>
+          <ul>
+            <li><code>useRef</code>: a mutable box that survives re-renders without causing one (focus a TextInput, hold an <code>Animated.Value</code>).</li>
+            <li><code>useMemo</code> / <code>useCallback</code>: cache an expensive value or a function between renders (Unit V performance).</li>
+            <li><code>useReducer</code>: state with many transitions, Redux-style <code>(state, action) =&gt; newState</code>.</li>
+            <li><b>Custom hook</b>: a function that starts with <code>use</code> and calls other hooks, e.g. <code>useAuth()</code> or <code>useProducts()</code>. This is the main way to reuse logic.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- 12. DEVICE SPECIFIC -->
+      <section class="topic" id="u4-device" data-title="Device-specific implementation">
+        <h2>Device-specific implementation (type &amp; version)</h2>
+        <p class="lead">One codebase still needs small per-platform differences: shadows, keyboard behaviour, permissions, fonts, and APIs available only on newer OS versions.</p>
+        <div class="diagram">
+          <div class="flow">
+            <div class="node c1">import Button from './Button'</div><div class="arr">→<small>Metro resolves</small></div>
+            <div class="flow v">
+              <div class="node c3">Button.android.js<small>on Android</small></div>
+              <div class="node c2">Button.ios.js<small>on iOS</small></div>
+              <div class="node c4">Button.web.js<small>on web</small></div>
+              <div class="node">Button.native.js / Button.js<small>fallback</small></div>
+            </div>
+          </div>
+          <p class="cap">Fig 4.14 — Platform-specific file extensions. Metro picks the right file at bundle time.</p>
+        </div>
+        <table>
+          <tr><th>API</th><th>Returns / does</th><th>Example</th></tr>
+          <tr><td><code>Platform.OS</code></td><td><code>'android' | 'ios' | 'web'</code></td><td><code>if (Platform.OS === 'ios') …</code></td></tr>
+          <tr><td><code>Platform.Version</code></td><td>Android API level (number, e.g. 34) / iOS version string ("17.4")</td><td>use new API only if <code>Platform.Version &gt;= 33</code></td></tr>
+          <tr><td><code>Platform.select({...})</code></td><td>picks a value by platform, with <code>native</code> and <code>default</code> keys</td><td>styles, constants</td></tr>
+          <tr><td><code>useWindowDimensions()</code></td><td>live width / height / fontScale</td><td>phone vs tablet layouts</td></tr>
+          <tr><td><code>expo-device</code></td><td>brand, model, deviceType (PHONE / TABLET)</td><td><code>Device.deviceType</code></td></tr>
+          <tr><td><code>SafeAreaView</code> (safe-area-context)</td><td>avoids notches / status bar</td><td>wrap screens</td></tr>
+        </table>
+        <script type="text/x-snippet" data-live data-title="PlatformSpecific.js">
+          import React from 'react';
+          import { View, Text, Platform, StyleSheet, useWindowDimensions } from 'react-native';
+
+          const supportsPhotoPicker = Platform.OS === 'android' && Platform.Version >= 33;
+
+          export default function App() {
+            const { width, height } = useWindowDimensions();
+            const isTablet = Math.min(width, height) >= 600;
+
+            return (
+              <View style={styles.container}>
+                <Text style={styles.big}>
+                  {Platform.select({ ios: '🍎 Hello iOS', android: '🤖 Hello Android', default: '🌐 Hello Web' })}
+                </Text>
+                <View style={styles.card}>
+                  <Text>Platform.OS = {Platform.OS}</Text>
+                  <Text>Platform.Version = {String(Platform.Version)}</Text>
+                  <Text>Device type = {isTablet ? 'Tablet' : 'Phone'} ({Math.round(width)}×{Math.round(height)})</Text>
+                  <Text>Android 13+ photo picker: {supportsPhotoPicker ? 'yes' : 'no'}</Text>
+                </View>
+                <Text style={styles.hint}>Switch the Platform dropdown at the top of the playground ↑</Text>
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            container: { flex: 1, padding: 20, justifyContent: 'center', backgroundColor: Platform.OS === 'ios' ? '#F2F2F7' : '#E3F2FD' },
+            big: { fontSize: 28, fontWeight: '800', textAlign: 'center', marginBottom: 20 },
+            card: {
+              backgroundColor: '#fff',
+              padding: 16,
+              borderRadius: Platform.OS === 'ios' ? 16 : 6,
+              gap: 6,
+              ...Platform.select({
+                ios: { shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } },
+                android: { elevation: 6 },
+              }),
+            },
+            hint: { textAlign: 'center', color: '#64748B', marginTop: 20 },
+          });
+        </script>
+      </section>
+
+      <!-- 13. LAB -->
+      <section class="topic" id="u4-lab" data-title="Lab: Login + Dashboard clone">
+        <h2>Lab exercise — clone app with login (json-server) + dashboard</h2>
+        <p class="lead">Syllabus exercise: Policy Bazaar / Twitter / Amazon clone with (a) authentication via a REST API on json-server, (b) a dashboard with mock metrics, and (c) reusable components, functional programming and animations.</p>
+        <div class="diagram">
+          <div class="flow">
+            <div class="node c1">LoginScreen<small>email + password</small></div><div class="arr">→</div>
+            <div class="node c2">AuthContext.signIn()<small>useContext</small></div><div class="arr">→</div>
+            <div class="node c3">axios client<small>baseURL + interceptors</small></div><div class="arr">⇄<small>HTTP GET</small></div>
+            <div class="node c4">json-server :3000<small>db.json → /users /metrics /products</small></div>
+          </div>
+          <div class="flow" style="margin-top:.8rem">
+            <div class="node c2">user set in context</div><div class="arr">→</div>
+            <div class="node c1">Navigator shows Dashboard</div><div class="arr">→</div>
+            <div class="node c3">useEffect → GET /metrics + /products</div><div class="arr">→</div>
+            <div class="node c5">Animated MetricCards + FlatList</div>
+          </div>
+          <p class="cap">Fig 4.15 — Lab architecture. The full file-by-file build is in your speaker guide.</p>
+        </div>
+        <script type="text/x-snippet" data-lang="json" data-title="db.json">
+          {
+            "users": [{ "id": 1, "name": "Asha", "email": "asha@college.edu", "password": "1234" }],
+            "metrics": { "orders": 128, "revenue": 184500, "customers": 86, "returns": 3 },
+            "products": [
+              { "id": 1, "title": "Wireless Earbuds", "price": 1499, "rating": 4.3, "stock": 24, "category": "Audio" },
+              { "id": 2, "title": "Smart Watch", "price": 2999, "rating": 4.1, "stock": 12, "category": "Wearables" },
+              { "id": 3, "title": "Power Bank 20000mAh", "price": 1299, "rating": 4.5, "stock": 40, "category": "Accessories" },
+              { "id": 4, "title": "Bluetooth Speaker", "price": 1899, "rating": 4.2, "stock": 8, "category": "Audio" }
+            ]
+          }
+        </script>
+        <script type="text/x-terminal" data-title="Run the mock REST API">
+          $ npx json-server@0.17.4 --watch db.json --port 3000 --host 0.0.0.0
+            \{^_^}/ hi!
+            Loading db.json
+            Done
+            Resources
+            http://0.0.0.0:3000/users
+            http://0.0.0.0:3000/metrics
+            http://0.0.0.0:3000/products
+            Home
+            http://0.0.0.0:3000
+          GET /users?email=asha%40college.edu&password=1234 200 12.381 ms - 87
+          GET /metrics 200 3.114 ms - 72
+        </script>
+        <div class="callout warn"><strong>Phone ≠ localhost</strong>On the phone, <code>localhost</code> means the phone itself. Use your laptop's Wi-Fi IPv4 address from <code>ipconfig</code>, e.g. <code>http://192.168.1.11:3000</code>. The Android emulator can use <code>http://10.0.2.2:3000</code>.</div>
+        <h3>The whole lab in one runnable file</h3>
+        <p>Login with <code>asha@college.edu</code> / <code>1234</code>. In the real project this is split into <code>src/api</code>, <code>src/context</code>, <code>src/components</code> and <code>src/screens</code>.</p>
+        <script type="text/x-snippet" data-live data-title="ShopLite (Unit IV lab)">
+          import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+          import { View, Text, TextInput, Pressable, FlatList, ActivityIndicator, Animated, StyleSheet } from 'react-native';
+          import { NavigationContainer } from '@react-navigation/native';
+          import { createStackNavigator } from '@react-navigation/stack';
+          import axios from 'axios';
+
+          const api = axios.create({ baseURL: 'http://192.168.1.11:3000', timeout: 8000 });
+          const colors = { primary: '#00509E', dark: '#002B5B', bg: '#E3F2FD' };
+          const formatCurrency = (n) => `₹${n.toLocaleString('en-IN')}`;
+
+          // ---------- context ----------
+          const AuthContext = createContext(null);
+          const AuthProvider = ({ children }) => {
+            const [user, setUser] = useState(null);
+            const signIn = async (email, password) => {
+              const { data } = await api.get('/users', { params: { email, password } });
+              if (data.length === 0) throw new Error('Invalid email or password');
+              setUser(data[0]);
+            };
+            const signOut = () => setUser(null);
+            return <AuthContext.Provider value={{ user, signIn, signOut }}>{children}</AuthContext.Provider>;
+          };
+          const useAuth = () => useContext(AuthContext);
+
+          // ---------- reusable components ----------
+          const PrimaryButton = ({ title, onPress, isLoading }) => (
+            <Pressable onPress={onPress} disabled={isLoading} style={({ pressed }) => [styles.button, pressed && { opacity: 0.8 }]}>
+              {isLoading ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>{title}</Text>}
+            </Pressable>
+          );
+
+          const MetricCard = ({ label, value, index }) => {
+            const appear = useRef(new Animated.Value(0)).current;
+            useEffect(() => {
+              Animated.timing(appear, { toValue: 1, duration: 500, delay: index * 120, useNativeDriver: true }).start();
+            }, []);
+            const translateY = appear.interpolate({ inputRange: [0, 1], outputRange: [20, 0] });
+            return (
+              <Animated.View style={[styles.metric, { opacity: appear, transform: [{ translateY }] }]}>
+                <Text style={styles.metricValue}>{value}</Text>
+                <Text style={styles.metricLabel}>{label}</Text>
+              </Animated.View>
+            );
+          };
+
+          // ---------- screens ----------
+          const LoginScreen = () => {
+            const { signIn } = useAuth();
+            const [email, setEmail] = useState('asha@college.edu');
+            const [password, setPassword] = useState('');
+            const [error, setError] = useState('');
+            const [isLoading, setIsLoading] = useState(false);
+
+            const handleLogin = async () => {
+              if (!email || !password) { setError('Email and password are required'); return; }
+              setError(''); setIsLoading(true);
+              try { await signIn(email, password); }
+              catch (e) { setError(e.message); setIsLoading(false); }
+            };
+
+            return (
+              <View style={styles.loginScreen}>
+                <Text style={styles.logo}>🛍 ShopLite</Text>
+                <TextInput style={styles.input} value={email} onChangeText={setEmail} placeholder="Email" autoCapitalize="none" keyboardType="email-address" />
+                <TextInput style={styles.input} value={password} onChangeText={setPassword} placeholder="Password (1234)" secureTextEntry />
+                {error ? <Text style={styles.error}>{error}</Text> : null}
+                <PrimaryButton title="Sign in" onPress={handleLogin} isLoading={isLoading} />
+              </View>
+            );
+          };
+
+          const DashboardScreen = ({ navigation }) => {
+            const { user, signOut } = useAuth();
+            const [metrics, setMetrics] = useState(null);
+            const [products, setProducts] = useState([]);
+
+            useEffect(() => {
+              Promise.all([api.get('/metrics'), api.get('/products')]).then(([m, p]) => {
+                setMetrics(m.data);
+                setProducts(p.data);
+              });
+            }, []);
+
+            if (!metrics) return <ActivityIndicator style={{ flex: 1 }} size="large" color={colors.primary} />;
+
+            const cards = [
+              { label: 'Orders', value: metrics.orders },
+              { label: 'Revenue', value: formatCurrency(metrics.revenue) },
+              { label: 'Customers', value: metrics.customers },
+              { label: 'Returns', value: metrics.returns },
+            ];
+
+            return (
+              <FlatList
+                data={products}
+                keyExtractor={(item) => String(item.id)}
+                ListHeaderComponent={
+                  <View style={{ padding: 16 }}>
+                    <Text style={styles.hello}>Hi {user.name} 👋</Text>
+                    <View style={styles.grid}>
+                      {cards.map((c, i) => <MetricCard key={c.label} {...c} index={i} />)}
+                    </View>
+                    <Text style={styles.section}>Top products</Text>
+                  </View>
+                }
+                renderItem={({ item }) => (
+                  <Pressable style={styles.product} onPress={() => navigation.navigate('Details', { product: item })}>
+                    <Text style={{ fontWeight: '600' }}>{item.title}</Text>
+                    <Text style={{ color: colors.primary }}>{formatCurrency(item.price)}</Text>
+                  </Pressable>
+                )}
+                ListFooterComponent={<View style={{ padding: 16 }}><PrimaryButton title="Sign out" onPress={signOut} /></View>}
+              />
+            );
+          };
+
+          const DetailsScreen = ({ route }) => {
+            const { product } = route.params;
+            return (
+              <View style={{ padding: 20 }}>
+                <Text style={styles.hello}>{product.title}</Text>
+                <Text>Price: {formatCurrency(product.price)}</Text>
+                <Text>Rating: ⭐ {product.rating}</Text>
+                <Text>In stock: {product.stock}</Text>
+              </View>
+            );
+          };
+
+          // ---------- navigation ----------
+          const Stack = createStackNavigator();
+          const RootNavigator = () => {
+            const { user } = useAuth();
+            return (
+              <Stack.Navigator screenOptions={{ headerStyle: { backgroundColor: colors.primary }, headerTintColor: '#fff' }}>
+                {user ? (
+                  <>
+                    <Stack.Screen name="Dashboard" component={DashboardScreen} />
+                    <Stack.Screen name="Details" component={DetailsScreen} options={{ title: 'Product' }} />
+                  </>
+                ) : (
+                  <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
+                )}
+              </Stack.Navigator>
+            );
+          };
+
+          export default function App() {
+            return (
+              <AuthProvider>
+                <NavigationContainer>
+                  <RootNavigator />
+                </NavigationContainer>
+              </AuthProvider>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            loginScreen: { flex: 1, justifyContent: 'center', padding: 24, backgroundColor: colors.bg },
+            logo: { fontSize: 32, fontWeight: '800', color: colors.dark, textAlign: 'center', marginBottom: 24 },
+            input: { backgroundColor: '#fff', borderWidth: 1, borderColor: colors.primary, borderRadius: 8, padding: 12, marginBottom: 12 },
+            error: { color: '#DC2626', marginBottom: 8 },
+            button: { backgroundColor: colors.primary, padding: 14, borderRadius: 8, alignItems: 'center' },
+            buttonText: { color: '#fff', fontWeight: '700' },
+            hello: { fontSize: 22, fontWeight: '700', marginBottom: 12 },
+            grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 },
+            metric: { width: '48%', backgroundColor: '#fff', borderRadius: 12, padding: 14, borderLeftWidth: 4, borderLeftColor: colors.primary, elevation: 2 },
+            metricValue: { fontSize: 20, fontWeight: '800', color: colors.dark },
+            metricLabel: { color: '#64748B' },
+            section: { fontSize: 17, fontWeight: '700', marginTop: 20 },
+            product: { flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#fff', padding: 16, marginHorizontal: 16, marginBottom: 8, borderRadius: 10 },
+          });
+        </script>
+      </section>
+
+      <!-- 14. REVISION -->
+      <section class="topic" id="u4-exam" data-title="Revision, questions & quiz">
+        <h2>Revision sheet, exam questions &amp; quiz</h2>
+        <div class="grid2">
+          <div class="card"><h4>Must-remember</h4><ul>
+            <li>RN renders <b>native</b> views. JS runs on Hermes and talks to native through JSI.</li>
+            <li>Expo = CLI + SDK + Expo Go + EAS. Use <code>npx expo install</code> for native packages.</li>
+            <li>All text goes inside <code>&lt;Text&gt;</code>. Use <code>&lt;Pressable&gt;</code> for touch.</li>
+            <li>Styles are JS objects, with no cascade. Default flexDirection is column.</li>
+            <li>justifyContent → main axis; alignItems → cross axis.</li>
+            <li>Stack navigator: navigate / push / goBack / replace; data via <code>route.params</code>.</li>
+            <li>useState = memory, useEffect = side effects + cleanup, useContext = shared data.</li>
+            <li>Platform.OS / Version / select and <code>.android.js</code> / <code>.ios.js</code> files.</li>
+          </ul></div>
+          <div class="card"><h4>Likely exam questions</h4>
+            <p><b>Part A (2 marks)</b></p><ul>
+              <li>Define React Native. How is it different from a hybrid (WebView) app?</li>
+              <li>What is Expo Go? State one limitation.</li>
+              <li>Differentiate ScrollView and FlatList.</li>
+              <li>What is the purpose of the dependency array in useEffect?</li>
+              <li>Write the use of <code>Platform.select()</code> with an example.</li>
+            </ul>
+            <p><b>Part B / C (13–16 marks)</b></p><ul>
+              <li>Explain the React Native architecture (JSI, Fabric, Turbo Modules, Hermes) with a neat diagram.</li>
+              <li>Explain project setup with Expo and the Android emulator, and list the CLI commands for web, Android and iOS.</li>
+              <li>Explain core components and event handling with a login form program.</li>
+              <li>Explain Flexbox in RN with diagrams and a dashboard layout example.</li>
+              <li>Explain stack navigation with params, and the authentication-flow pattern.</li>
+              <li>Explain useState, useEffect and useContext with programs.</li>
+            </ul>
+          </div>
+        </div>
+        <h3>Quick quiz</h3>
+        <div class="quiz" data-quiz="unit4"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================== UNIT V ============================== -->
+  <div class="panel" id="unit5" role="tabpanel">
+    <aside class="side" aria-label="Unit V topics">
+      <h3>Unit V topics</h3>
+      <ol></ol>
+      <div class="progress"><span class="progress-text"></span><div class="bar"><span></span></div></div>
+    </aside>
+    <main class="content">
+      <div class="hero">
+        <h1>Unit V — Interaction, Networking, Testing &amp; Deployment</h1>
+        <p>From touches and gestures to Axios interceptors, RxJS subjects, Jest + RTL, debugging, performance, native modules, Redux/Zustand, error handling, and finally shipping an APK to the Play Store.</p>
+      </div>
+
+      <!-- 1. TOUCH -->
+      <section class="topic" id="u5-touch" data-title="Touches & gesture responder">
+        <h2>Interaction — handling touches &amp; the gesture responder system</h2>
+        <p class="lead">A phone has no mouse or hover, only fingers. RN gives three layers of touch handling, from simple to powerful.</p>
+        <div class="grid3">
+          <div class="card"><h4>1 · Pressable / Touchables</h4><p>Taps and long presses. <code>hitSlop</code> enlarges the tappable area, and <code>android_ripple</code> adds Material ripple. Covers 90% of cases.</p></div>
+          <div class="card"><h4>2 · Gesture Responder / PanResponder</h4><p>A low-level built-in system. A view asks to become the "responder" for a touch and then gets move and release events. Use it for drag, swipe or draw.</p></div>
+          <div class="card"><h4>3 · react-native-gesture-handler + Reanimated</h4><p>Gestures run on the <b>UI thread</b> (pinch, rotate, fling) at 60–120 fps. This is already in HalcyonNest's dependencies.</p></div>
+        </div>
+        <h3>Responder lifecycle</h3>
+        <div class="diagram">
+          <div class="flow">
+            <div class="node c1">Touch starts</div><div class="arr">→</div>
+            <div class="node">onStartShouldSetResponder<small>"do I want this touch?" → true</small></div><div class="arr">→</div>
+            <div class="node c3">onResponderGrant<small>you are the responder (highlight)</small></div><div class="arr">→</div>
+            <div class="node c2">onResponderMove<small>dx, dy, vx, vy …</small></div><div class="arr">→</div>
+            <div class="node c4">onResponderRelease<small>finger lifted</small></div>
+          </div>
+          <div class="flow" style="margin-top:.6rem">
+            <div class="node c5">onResponderTerminationRequest → onResponderTerminate<small>another view, e.g. a ScrollView, steals the touch</small></div>
+          </div>
+          <p class="cap">Fig 5.1 — Gesture responder system. PanResponder wraps it and adds <code>gestureState</code>.</p>
+        </div>
+        <div class="lab resplab">
+          <div class="lab-title">Drag the ball and watch the responder events</div>
+          <div class="grid2">
+            <div class="resp-area"><div class="resp-ball" role="img" aria-label="Draggable ball">drag</div></div>
+            <div><div class="logbox" style="height:240px" aria-live="polite"></div></div>
+          </div>
+          <button class="btn resp-reset" style="margin-top:.6rem">Reset</button>
+        </div>
+        <script type="text/x-snippet" data-live data-title="DraggableCard.js (PanResponder)">
+          import React, { useRef } from 'react';
+          import { View, Text, Animated, PanResponder, StyleSheet } from 'react-native';
+
+          export default function App() {
+            const position = useRef(new Animated.ValueXY()).current;
+
+            const panResponder = useRef(
+              PanResponder.create({
+                onStartShouldSetPanResponder: () => true,
+                onPanResponderGrant: () => {
+                  position.extractOffset();
+                  console.log('grant: card picked up');
+                },
+                onPanResponderMove: Animated.event([null, { dx: position.x, dy: position.y }], { useNativeDriver: false }),
+                onPanResponderRelease: (event, gesture) => {
+                  position.flattenOffset();
+                  console.log(`release: dx=${Math.round(gesture.dx)} dy=${Math.round(gesture.dy)}`);
+                  if (Math.abs(gesture.dx) > 120) console.log(gesture.dx > 0 ? '👉 swiped right: LIKE' : '👈 swiped left: NOPE');
+                  Animated.spring(position, { toValue: { x: 0, y: 0 }, useNativeDriver: false }).start();
+                },
+              })
+            ).current;
+
+            return (
+              <View style={styles.container}>
+                <Text style={styles.hint}>Drag the card. Swipe far left or right.</Text>
+                <Animated.View {...panResponder.panHandlers} style={[styles.card, { transform: position.getTranslateTransform() }]}>
+                  <Text style={styles.emoji}>🎧</Text>
+                  <Text style={styles.title}>Wireless Earbuds</Text>
+                  <Text>₹1,499</Text>
+                </Animated.View>
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            container: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#F1F5F9' },
+            hint: { color: '#64748B', marginBottom: 24 },
+            card: { width: 220, padding: 24, borderRadius: 18, backgroundColor: '#fff', alignItems: 'center', elevation: 8 },
+            emoji: { fontSize: 48 },
+            title: { fontSize: 18, fontWeight: '700', marginVertical: 6 },
+          });
+        </script>
+        <details><summary>Same gesture with react-native-gesture-handler + Reanimated (runs on the UI thread)</summary>
+          <script type="text/x-snippet" data-title="SwipeCard.js (gesture-handler v2 + Reanimated 3)">
+            import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
+            import Animated, { useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
+
+            export default function SwipeCard() {
+              const translateX = useSharedValue(0);
+
+              const pan = Gesture.Pan()
+                .onUpdate((event) => { translateX.value = event.translationX; })
+                .onEnd(() => { translateX.value = withSpring(0); });
+
+              const animatedStyle = useAnimatedStyle(() => ({ transform: [{ translateX: translateX.value }] }));
+
+              return (
+                <GestureHandlerRootView style={{ flex: 1 }}>
+                  <GestureDetector gesture={pan}>
+                    <Animated.View style={[{ width: 200, height: 120, backgroundColor: '#00509E', borderRadius: 16 }, animatedStyle]} />
+                  </GestureDetector>
+                </GestureHandlerRootView>
+              );
+            }
+          </script>
+        </details>
+      </section>
+
+      <!-- 2. NETWORK & SECURITY -->
+      <section class="topic" id="u5-network" data-title="Networking & security">
+        <h2>Networking &amp; security</h2>
+        <p class="lead">Apps talk to servers over HTTP(S) with <code>fetch</code> (built in) or <code>axios</code>. A mobile app runs on a device you don't control, so anything inside the bundle can be extracted.</p>
+        <div class="diagram">
+          <div class="flow">
+            <div class="node c1">📱 App<small>no secrets in code!</small></div><div class="arr">⇄<small>HTTPS (TLS)</small></div>
+            <div class="node c3">Your backend / API<small>holds API keys, validates JWT</small></div><div class="arr">⇄</div>
+            <div class="node c4">3rd-party APIs<small>payments, maps, AI</small></div>
+          </div>
+          <div class="flow" style="margin-top:.8rem">
+            <div class="node c2">🔐 expo-secure-store<small>tokens → Android Keystore / iOS Keychain</small></div>
+            <div class="node c5">⚠ AsyncStorage<small>plain text → only non-sensitive data</small></div>
+          </div>
+          <p class="cap">Fig 5.2 — Secure mobile networking model</p>
+        </div>
+        <table>
+          <tr><th>Threat</th><th>Mitigation in RN</th></tr>
+          <tr><td>Eavesdropping on network traffic</td><td>HTTPS only. Android blocks cleartext HTTP in release builds by default. Add SSL pinning for banking-grade apps.</td></tr>
+          <tr><td>Stolen tokens from storage</td><td><code>expo-secure-store</code> for JWT / refresh tokens, never AsyncStorage</td></tr>
+          <tr><td>API keys in the JS bundle</td><td>Keep secrets on the server. <code>EXPO_PUBLIC_*</code> env vars are <b>public</b>.</td></tr>
+          <tr><td>Expired / forged sessions</td><td>Short-lived access token + refresh token, handled in an axios response interceptor</td></tr>
+          <tr><td>Unauthorised device access</td><td>Biometric unlock with <code>expo-local-authentication</code></td></tr>
+          <tr><td>Injection / bad input</td><td>Validate on client <i>and</i> server. Use parameterised SQL (<code>?</code> placeholders) in SQLite.</td></tr>
+        </table>
+        <script type="text/x-snippet" data-lang="js" data-title="fetch vs axios">
+          // fetch (built in)
+          const response = await fetch(`${API_URL}/products`, { headers: { Authorization: `Bearer ${token}` } });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`); // fetch does NOT throw on 4xx/5xx
+          const products = await response.json();
+
+          // axios: auto JSON, throws on 4xx/5xx, interceptors, timeout, baseURL
+          const { data: productsFromAxios } = await api.get('/products');
+        </script>
+      </section>
+
+      <!-- 3. ASYNC -->
+      <section class="topic" id="u5-async" data-title="Async data">
+        <h2>Async data — Promises, async/await &amp; UI states</h2>
+        <div class="diagram">
+          <div class="flow">
+            <div class="node c4">Promise: pending</div>
+            <div class="arr">→<small>resolve(value)</small></div><div class="node c3">fulfilled → .then / await</div>
+            <div class="arr">/<small>reject(error)</small></div><div class="node c5">rejected → .catch / try-catch</div>
+          </div>
+          <div class="flow" style="margin-top:.8rem">
+            <div class="node">UI state machine:</div>
+            <div class="node c4">⏳ loading</div><div class="arr">→</div><div class="node c3">✅ success (data)</div>
+            <div class="arr">or</div><div class="node c5">❌ error (message + Retry)</div><div class="node">∅ empty</div>
+          </div>
+          <p class="cap">Fig 5.3 — Every network-driven screen needs loading, error, empty and success states</p>
+        </div>
+        <ul>
+          <li><b>Sequential</b>: <code>await a(); await b();</code> takes a + b ms. <b>Parallel</b>: <code>await Promise.all([a(), b()])</code> takes max(a, b) ms.</li>
+          <li>Cancel stale requests on unmount with <code>AbortController</code> (axios supports <code>signal</code>).</li>
+          <li>Never make the <code>useEffect</code> callback itself <code>async</code>. Define an async function inside it and call it.</li>
+        </ul>
+        <script type="text/x-snippet" data-live data-title="AsyncStates.js">
+          import React, { useCallback, useEffect, useState } from 'react';
+          import { View, Text, ActivityIndicator, Pressable, Switch, StyleSheet } from 'react-native';
+          import axios from 'axios';
+
+          export default function App() {
+            const [status, setStatus] = useState('loading');
+            const [data, setData] = useState(null);
+            const [error, setError] = useState('');
+            const [simulateOffline, setSimulateOffline] = useState(false);
+
+            const loadDashboard = useCallback(async () => {
+              setStatus('loading');
+              const host = simulateOffline ? 'http://offline' : 'http://localhost:3000';
+              const started = Date.now();
+              try {
+                const [metrics, products] = await Promise.all([
+                  axios.get(`${host}/metrics`),
+                  axios.get(`${host}/products`),
+                ]);
+                setData({ metrics: metrics.data, count: products.data.length, ms: Date.now() - started });
+                setStatus('success');
+              } catch (e) {
+                setError(e.message);
+                setStatus('error');
+              }
+            }, [simulateOffline]);
+
+            useEffect(() => {
+              loadDashboard();
+            }, [loadDashboard]);
+
+            return (
+              <View style={styles.container}>
+                <View style={styles.row}>
+                  <Text>Simulate offline</Text>
+                  <Switch value={simulateOffline} onValueChange={setSimulateOffline} />
+                </View>
+                {status === 'loading' && <ActivityIndicator size="large" color="#00509E" />}
+                {status === 'error' && (
+                  <View style={styles.box}>
+                    <Text style={styles.error}>❌ {error}</Text>
+                    <Pressable style={styles.button} onPress={loadDashboard}><Text style={styles.buttonText}>Retry</Text></Pressable>
+                  </View>
+                )}
+                {status === 'success' && (
+                  <View style={styles.box}>
+                    <Text style={styles.ok}>✅ Loaded in {data.ms} ms (parallel)</Text>
+                    <Text>Orders: {data.metrics.orders}</Text>
+                    <Text>Products: {data.count}</Text>
+                  </View>
+                )}
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            container: { flex: 1, padding: 20, justifyContent: 'center' },
+            row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 },
+            box: { backgroundColor: '#fff', padding: 20, borderRadius: 12, elevation: 3, gap: 6 },
+            error: { color: '#DC2626', fontWeight: '600' },
+            ok: { color: '#16A34A', fontWeight: '600' },
+            button: { marginTop: 10, backgroundColor: '#00509E', padding: 12, borderRadius: 8, alignItems: 'center' },
+            buttonText: { color: '#fff', fontWeight: '600' },
+          });
+        </script>
+      </section>
+
+      <!-- 4. SUBJECTS -->
+      <section class="topic" id="u5-rx" data-title="Subject & BehaviorSubject">
+        <h2>Subject &amp; BehaviorSubject (RxJS)</h2>
+        <p class="lead">An <b>Observable</b> is a stream of values over time. A <b>Subject</b> is an Observable you can push values into with <code>.next()</code>, and it multicasts each value to all current subscribers. Install with <code>npm install rxjs</code>.</p>
+        <div class="diagram">
+          <svg class="dia" viewBox="0 0 760 230" role="img" aria-label="Marble diagram Subject vs BehaviorSubject">
+            <text x="20" y="30">source.next():</text>
+            <line class="line" x1="150" y1="25" x2="730" y2="25" marker-end="url(#arrowm)"/>
+            <circle cx="220" cy="25" r="13" fill="#61dafb"/><text x="216" y="30" style="fill:#04121c">1</text>
+            <circle cx="380" cy="25" r="13" fill="#61dafb"/><text x="376" y="30" style="fill:#04121c">2</text>
+            <circle cx="560" cy="25" r="13" fill="#61dafb"/><text x="556" y="30" style="fill:#04121c">3</text>
+            <line class="line" x1="450" y1="5" x2="450" y2="215" style="stroke-dasharray:4 4"/><text x="455" y="215" class="muted">late subscriber joins here</text>
+            <text x="20" y="85">Subject (late):</text>
+            <line class="line" x1="450" y1="80" x2="730" y2="80" marker-end="url(#arrowm)"/>
+            <circle cx="560" cy="80" r="13" fill="#61dafb"/><text x="556" y="85" style="fill:#04121c">3</text>
+            <text x="150" y="85" class="muted">missed 1, 2 — gets only future values</text>
+            <text x="20" y="150">BehaviorSubject(0) (late):</text>
+            <line class="line" x1="450" y1="145" x2="730" y2="145" marker-end="url(#arrowm)"/>
+            <circle cx="470" cy="145" r="13" fill="#a78bfa"/><text x="466" y="150" style="fill:#04121c">2</text>
+            <circle cx="560" cy="145" r="13" fill="#61dafb"/><text x="556" y="150" style="fill:#04121c">3</text>
+            <text x="200" y="150" class="muted">immediately gets current value (2)</text>
+          </svg>
+          <p class="cap">Fig 5.4 — Marble diagram: a BehaviorSubject always has a current value and replays it to new subscribers</p>
+        </div>
+        <table>
+          <tr><th></th><th>Subject</th><th>BehaviorSubject</th></tr>
+          <tr><td>Initial value</td><td>none</td><td><b>required</b>: <code>new BehaviorSubject(null)</code></td></tr>
+          <tr><td>New subscriber receives</td><td>only future emissions</td><td>current value immediately, then future ones</td></tr>
+          <tr><td>Read synchronously</td><td>✗</td><td><code>subject.getValue()</code></td></tr>
+          <tr><td>Use for</td><td>events: "logout clicked", toast messages</td><td>state: current user, cart count, network online/offline</td></tr>
+        </table>
+        <div class="lab subjlab">
+          <div class="lab-title">Simulator: emit values, then add a late subscriber</div>
+          <div class="controls">
+            <button class="btn primary subj-next">next(value)</button>
+            <button class="btn subj-add">+ Add subscriber</button>
+            <button class="btn subj-reset">Reset</button>
+            <span style="align-self:center">BehaviorSubject.getValue() = <b class="subj-current">0</b></span>
+          </div>
+          <div class="subj-wrap">
+            <div class="subj-col" data-kind="subject"><h4>Subject</h4><div class="subs"></div></div>
+            <div class="subj-col" data-kind="behavior"><h4>BehaviorSubject(0)</h4><div class="subs"></div><small style="color:var(--muted)">purple = value replayed on subscribe</small></div>
+          </div>
+        </div>
+        <script type="text/x-snippet" data-live data-title="SessionService.js (BehaviorSubject in RN)">
+          import React, { useEffect, useState } from 'react';
+          import { View, Text, Pressable, StyleSheet } from 'react-native';
+          import { BehaviorSubject, Subject } from 'rxjs';
+
+          // Services live outside React: any screen can subscribe
+          const cartCount$ = new BehaviorSubject(0);
+          const toast$ = new Subject();
+
+          const addToCart = () => {
+            cartCount$.next(cartCount$.getValue() + 1);
+            toast$.next('Added to cart ✔');
+          };
+
+          const useObservable = (observable, initial) => {
+            const [value, setValue] = useState(initial);
+            useEffect(() => {
+              const subscription = observable.subscribe(setValue);
+              return () => subscription.unsubscribe();
+            }, [observable]);
+            return value;
+          };
+
+          const CartBadge = () => {
+            const count = useObservable(cartCount$, 0);
+            return <Text style={styles.badge}>🛒 {count}</Text>;
+          };
+
+          const Toast = () => {
+            const message = useObservable(toast$, '');
+            useEffect(() => {
+              if (message) console.log('toast$', message);
+            }, [message]);
+            return message ? <Text style={styles.toast}>{message}</Text> : null;
+          };
+
+          export default function App() {
+            const [showLateBadge, setShowLateBadge] = useState(false);
+            return (
+              <View style={styles.container}>
+                <CartBadge />
+                <Pressable style={styles.button} onPress={addToCart}><Text style={styles.buttonText}>Add to cart</Text></Pressable>
+                <Pressable style={[styles.button, { backgroundColor: '#7C3AED' }]} onPress={() => setShowLateBadge(true)}>
+                  <Text style={styles.buttonText}>Mount a late subscriber</Text>
+                </Pressable>
+                {showLateBadge && <View style={styles.late}><Text>Late badge → </Text><CartBadge /></View>}
+                <Toast />
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            container: { flex: 1, padding: 24, justifyContent: 'center', gap: 12 },
+            badge: { fontSize: 28, fontWeight: '800', textAlign: 'center' },
+            button: { backgroundColor: '#00509E', padding: 14, borderRadius: 10, alignItems: 'center' },
+            buttonText: { color: '#fff', fontWeight: '700' },
+            late: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+            toast: { textAlign: 'center', color: '#16A34A', fontWeight: '600' },
+          });
+        </script>
+      </section>
+
+      <!-- 5. AXIOS -->
+      <section class="topic" id="u5-axios" data-title="REST API with Axios + interceptors">
+        <h2>REST API with Axios — GET / POST / PUT / DELETE + interceptors</h2>
+        <table>
+          <tr><th>HTTP</th><th>Axios</th><th>json-server route</th><th>Meaning</th></tr>
+          <tr><td>GET</td><td><code>api.get('/products')</code></td><td>/products, /products/1, /products?category=Audio</td><td>Read</td></tr>
+          <tr><td>POST</td><td><code>api.post('/products', body)</code></td><td>/products</td><td>Create (returns new object with id)</td></tr>
+          <tr><td>PUT</td><td><code>api.put('/products/1', fullBody)</code></td><td>/products/1</td><td>Replace whole resource</td></tr>
+          <tr><td>PATCH</td><td><code>api.patch('/products/1', { stock: 30 })</code></td><td>/products/1</td><td>Partial update</td></tr>
+          <tr><td>DELETE <small>("remove")</small></td><td><code>api.delete('/products/1')</code></td><td>/products/1</td><td>Remove</td></tr>
+        </table>
+        <h3>Interceptors — middleware for every request and response</h3>
+        <div class="lab interlab">
+          <div class="lab-title">Interceptor pipeline simulator</div>
+          <div class="controls">
+            <label style="flex-direction:row;gap:.4rem"><input type="checkbox" class="inter-token" checked> request interceptor attaches token</label>
+            <label style="flex-direction:row;gap:.4rem"><input type="checkbox" class="inter-expired"> token has expired</label>
+            <button class="btn primary inter-send">Send api.get('/orders')</button>
+          </div>
+          <div class="pipe">
+            <div class="node c1">Component<small>api.get()</small></div>
+            <div class="node c2">Request interceptor<small>add headers, log</small></div>
+            <div class="node c4">Server<small>json-server / REST API</small></div>
+            <div class="node c2">Response interceptor<small>unwrap / handle 401</small></div>
+            <div class="node c3">Component<small>.then / catch</small></div>
+          </div>
+          <div class="logbox" style="margin-top:.8rem" aria-live="polite"></div>
+        </div>
+        <script type="text/x-snippet" data-lang="js" data-title="src/api/client.js">
+          import axios from 'axios';
+          import { API_BASE_URL } from '../config';
+
+          let authToken = null;
+          let onUnauthorized = () => {};
+
+          export const setAuthToken = (token) => { authToken = token; };
+          export const setUnauthorizedHandler = (handler) => { onUnauthorized = handler; };
+
+          const api = axios.create({ baseURL: API_BASE_URL, timeout: 8000 });
+
+          api.interceptors.request.use((config) => {
+            if (authToken) config.headers.Authorization = `Bearer ${authToken}`;
+            config.metadata = { startedAt: Date.now() };
+            return config;
+          });
+
+          api.interceptors.response.use(
+            (response) => {
+              console.log(`${response.config.method.toUpperCase()} ${response.config.url} ${Date.now() - response.config.metadata.startedAt}ms`);
+              return response;
+            },
+            (error) => {
+              if (error.response?.status === 401) onUnauthorized();
+              const message = error.response
+                ? error.response.data?.message || `Server error (${error.response.status})`
+                : 'Cannot reach the server. Check Wi-Fi and that json-server is running.';
+              return Promise.reject(new Error(message));
+            }
+          );
+
+          export default api;
+        </script>
+        <script type="text/x-snippet" data-live data-title="AxiosCrud.js">
+          import React, { useEffect, useState } from 'react';
+          import { View, Text, TextInput, Pressable, FlatList, Alert, StyleSheet } from 'react-native';
+          import axios from 'axios';
+
+          const api = axios.create({ baseURL: 'http://192.168.1.11:3000' });
+
+          api.interceptors.request.use((config) => {
+            config.headers.Authorization = 'Bearer demo-token';
+            console.log(`→ ${config.method.toUpperCase()} ${config.url}`);
+            return config;
+          });
+          api.interceptors.response.use(
+            (response) => response,
+            (error) => Promise.reject(new Error(error.response ? `Server said ${error.response.status}` : 'Network down'))
+          );
+
+          export default function App() {
+            const [products, setProducts] = useState([]);
+            const [title, setTitle] = useState('');
+
+            const loadProducts = async () => setProducts((await api.get('/products')).data);
+            useEffect(() => { loadProducts(); }, []);
+
+            const handleCreate = async () => {
+              if (!title.trim()) return;
+              await api.post('/products', { title, price: 999, stock: 5, rating: 4, category: 'New' });
+              setTitle('');
+              loadProducts();
+            };
+            const handleRestock = async (product) => {
+              await api.put(`/products/${product.id}`, { ...product, stock: product.stock + 10 });
+              loadProducts();
+            };
+            const handleDelete = (product) => {
+              Alert.alert('Delete product?', product.title, [
+                { text: 'Cancel', style: 'cancel' },
+                { text: 'Delete', style: 'destructive', onPress: async () => { await api.delete(`/products/${product.id}`); loadProducts(); } },
+              ]);
+            };
+
+            return (
+              <View style={styles.container}>
+                <View style={styles.row}>
+                  <TextInput style={styles.input} value={title} onChangeText={setTitle} placeholder="New product title" />
+                  <Pressable style={styles.add} onPress={handleCreate}><Text style={styles.white}>POST</Text></Pressable>
+                </View>
+                <FlatList
+                  data={products}
+                  keyExtractor={(p) => String(p.id)}
+                  renderItem={({ item }) => (
+                    <View style={styles.item}>
+                      <View style={{ flex: 1 }}>
+                        <Text style={styles.title}>{item.title}</Text>
+                        <Text style={styles.meta}>stock {item.stock}</Text>
+                      </View>
+                      <Pressable style={styles.chip} onPress={() => handleRestock(item)}><Text>PUT +10</Text></Pressable>
+                      <Pressable style={[styles.chip, styles.danger]} onPress={() => handleDelete(item)}><Text style={styles.white}>DELETE</Text></Pressable>
+                    </View>
+                  )}
+                />
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            container: { flex: 1, padding: 12, backgroundColor: '#F8FAFC' },
+            row: { flexDirection: 'row', marginBottom: 10 },
+            input: { flex: 1, backgroundColor: '#fff', borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 8, padding: 10 },
+            add: { marginLeft: 8, backgroundColor: '#16A34A', paddingHorizontal: 14, justifyContent: 'center', borderRadius: 8 },
+            white: { color: '#fff', fontWeight: '700' },
+            item: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', padding: 12, borderRadius: 10, marginBottom: 8, gap: 6 },
+            title: { fontWeight: '600' },
+            meta: { color: '#64748B', fontSize: 12 },
+            chip: { paddingVertical: 6, paddingHorizontal: 8, borderRadius: 6, backgroundColor: '#E3F2FD' },
+            danger: { backgroundColor: '#DC2626' },
+          });
+        </script>
+      </section>
+
+      <!-- 6. TESTING -->
+      <section class="topic" id="u5-test" data-title="Testing: Jest + RTL">
+        <h2>Testing — Jest + React Native Testing Library (RTL)</h2>
+        <div class="grid2">
+          <div class="diagram">
+            <div class="flow v">
+              <div class="node c5" style="min-width:120px">E2E<small>Detox / Maestro: few, slow</small></div>
+              <div class="node c4" style="min-width:220px">Integration<small>screen + context + mocked API</small></div>
+              <div class="node c3" style="min-width:320px">Unit / Component<small>Jest + RTL: many, fast</small></div>
+            </div>
+            <p class="cap">Fig 5.5 — Testing pyramid</p>
+          </div>
+          <div class="diagram">
+            <div class="flow v">
+              <div class="node c1">Arrange<small>render(&lt;LoginScreen /&gt;)</small></div><div class="arr">↓</div>
+              <div class="node c2">Act<small>fireEvent.changeText / press</small></div><div class="arr">↓</div>
+              <div class="node c3">Assert<small>expect(getByText(...)).toBeTruthy()</small></div>
+            </div>
+            <p class="cap">Fig 5.6 — Anatomy of an RTL test (AAA)</p>
+          </div>
+        </div>
+        <p><b>Jest</b> is the test runner: it finds <code>*.test.js</code> files, runs assertions, mocks modules and reports coverage. <b>RTL</b> renders components in memory and queries them <i>the way a user sees them</i>, by text, role or label, instead of by internal state.</p>
+        <script type="text/x-terminal" data-title="Install & configure (SDK 52)">
+          $ npx expo install jest-expo jest -- --save-dev
+          › Installing 2 SDK 52.0.0 compatible native modules using npm
+          > jest-expo@~52.0.3 jest@^29.7.0
+          $ npm install --save-dev @testing-library/react-native@12.9.0 react-test-renderer@18.3.1
+          added 14 packages in 6s
+        </script>
+        <script type="text/x-snippet" data-lang="json" data-title="package.json (add)">
+          {
+            "scripts": { "test": "jest --watchAll", "test:ci": "jest --coverage" },
+            "jest": {
+              "preset": "jest-expo",
+              "transformIgnorePatterns": [
+                "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg)"
+              ]
+            }
+          }
+        </script>
+        <table>
+          <tr><th>Query</th><th>When</th></tr>
+          <tr><td><code>getByText / getByRole / getByLabelText / getByPlaceholderText / getByTestId</code></td><td>element must exist (throws if not)</td></tr>
+          <tr><td><code>queryBy…</code></td><td>assert something is <b>absent</b> (returns null)</td></tr>
+          <tr><td><code>findBy…</code></td><td>wait for async UI, e.g. after an API call (returns a Promise)</td></tr>
+          <tr><td><code>fireEvent.press / changeText / scroll</code></td><td>simulate user actions</td></tr>
+          <tr><td><code>jest.mock('../api/shopApi')</code></td><td>replace real network calls with fakes</td></tr>
+        </table>
+        <script type="text/x-snippet" data-lang="jsx" data-title="__tests__/LoginScreen.test.js">
+          import React from 'react';
+          import { render, screen, fireEvent, act } from '@testing-library/react-native';
+          import LoginScreen from '../src/screens/LoginScreen';
+          import { AuthProvider } from '../src/context/AuthContext';
+          import { loginRequest } from '../src/api/shopApi';
+
+          jest.mock('../src/api/shopApi', () => ({ loginRequest: jest.fn() }));
+          jest.mock('expo-secure-store', () => ({
+            getItemAsync: jest.fn(() => Promise.resolve(null)),
+            setItemAsync: jest.fn(() => Promise.resolve()),
+            deleteItemAsync: jest.fn(() => Promise.resolve()),
+          }));
+          jest.mock('expo-local-authentication', () => ({
+            hasHardwareAsync: jest.fn(() => Promise.resolve(false)),
+            isEnrolledAsync: jest.fn(() => Promise.resolve(false)),
+            authenticateAsync: jest.fn(() => Promise.resolve({ success: true })),
+          }));
+
+          const renderLogin = async () => {
+            render(<AuthProvider><LoginScreen /></AuthProvider>);
+            await act(async () => {});            // let the session-restore effect finish
+          };
+
+          describe('LoginScreen', () => {
+            beforeEach(() => jest.clearAllMocks());
+
+            it('shows a validation error when fields are empty', async () => {
+              await renderLogin();
+              fireEvent.press(screen.getByText('Sign in'));
+              expect(screen.getByText('Email and password are required')).toBeTruthy();
+              expect(loginRequest).not.toHaveBeenCalled();
+            });
+
+            it('shows the server error for wrong credentials', async () => {
+              loginRequest.mockRejectedValueOnce(new Error('Invalid email or password'));
+              await renderLogin();
+              fireEvent.changeText(screen.getByPlaceholderText('Email'), 'asha@college.edu');
+              fireEvent.changeText(screen.getByPlaceholderText('Password'), 'wrong');
+              fireEvent.press(screen.getByText('Sign in'));
+              expect(await screen.findByText('Invalid email or password')).toBeTruthy();
+              expect(loginRequest).toHaveBeenCalledWith('asha@college.edu', 'wrong');
+            });
+          });
+        </script>
+        <script type="text/x-terminal" data-title="Run tests">
+          $ npx jest --coverage
+          PASS  __tests__/MetricCard.test.js
+          PASS  __tests__/LoginScreen.test.js
+            LoginScreen
+              ✓ shows a validation error when fields are empty (212 ms)
+              ✓ shows the server error for wrong credentials (64 ms)
+          ----------------------|---------|----------|---------|---------|
+          File                  | % Stmts | % Branch | % Funcs | % Lines |
+          ----------------------|---------|----------|---------|---------|
+          All files             |   82.14 |    71.42 |   80.00 |   82.14 |
+           MetricCard.js        |     100 |      100 |     100 |     100 |
+           LoginScreen.js       |   88.23 |    75.00 |     100 |   88.23 |
+          Test Suites: 2 passed, 2 total
+          Tests:       3 passed, 3 total
+          Snapshots:   0 total
+          Time:        3.412 s
+        </script>
+      </section>
+
+      <!-- 7. DEBUGGING -->
+      <section class="topic" id="u5-debug" data-title="Debugging">
+        <h2>Debugging</h2>
+        <div class="diagram">
+          <div class="flow">
+            <div class="node c1">console.log<small>shows in Metro terminal</small></div>
+            <div class="node c5">LogBox / RedBox<small>yellow warnings, red errors on device</small></div>
+            <div class="node c2">React Native DevTools<small>press <b>j</b>: breakpoints, console, components, profiler</small></div>
+            <div class="node c3">Dev Menu<small>press <b>m</b> or shake: reload, perf monitor, inspector</small></div>
+            <div class="node c4">Network tab / Reactotron<small>inspect API calls</small></div>
+            <div class="node">adb logcat / Xcode<small>native crashes</small></div>
+          </div>
+          <p class="cap">Fig 5.7 — The RN debugging toolbox (RN 0.76 ships the new React Native DevTools)</p>
+        </div>
+        <table>
+          <tr><th>Symptom</th><th>Likely cause → fix</th></tr>
+          <tr><td>"Text strings must be rendered within a &lt;Text&gt; component"</td><td>Raw text or <code>{count &amp;&amp; …}</code> where count is 0 → wrap in Text / use a ternary</td></tr>
+          <tr><td>"Too many re-renders"</td><td><code>onPress={setX(1)}</code> calls it during render → <code>onPress={() =&gt; setX(1)}</code></td></tr>
+          <tr><td>Network request failed on phone</td><td><code>localhost</code> used → use the laptop's IP. Check firewall and same Wi-Fi.</td></tr>
+          <tr><td>Changes not showing / weird module errors</td><td><code>npx expo start -c</code> clears the Metro cache</td></tr>
+          <tr><td>"Project is incompatible with this version of Expo Go"</td><td>SDK mismatch → install Expo Go for SDK 52 from expo.dev/go</td></tr>
+          <tr><td>Each child in a list should have a unique "key"</td><td>Add <code>keyExtractor</code> / <code>key</code></td></tr>
+          <tr><td>Infinite useEffect loop</td><td>An object or function in the deps array is recreated every render → <code>useMemo</code> / <code>useCallback</code></td></tr>
+        </table>
+        <div class="callout good"><strong>Debugging workflow</strong>Reproduce → read the RedBox stack trace (top frame in <i>your</i> file) → <code>console.log</code> or set a breakpoint with <b>j</b> → fix → Fast Refresh confirms. Try breaking the code in any playground and you'll see a RedBox.</div>
+      </section>
+
+      <!-- 8. PERFORMANCE -->
+      <section class="topic" id="u5-perf" data-title="Performance engineering">
+        <h2>Performance engineering</h2>
+        <div class="diagram">
+          <div class="layers">
+            <div class="layer"><div class="node c2">JS thread<small>React render, business logic, API parsing</small></div><div class="node c1">UI / main thread<small>native drawing, touches, native animations</small></div><div class="node c3">Background threads<small>layout (Yoga), image decode, network</small></div></div>
+            <div class="layer-link">Target <b>60 fps = 16.67 ms per frame</b> (120 fps → 8.3 ms). A long JS task causes dropped frames, which users feel as "jank".</div>
+          </div>
+          <p class="cap">Fig 5.8 — Threads in an RN app</p>
+        </div>
+        <div class="grid2">
+          <div class="card"><h4>Rendering</h4><ul>
+            <li><code>React.memo</code> for pure list rows</li>
+            <li><code>useCallback</code> / <code>useMemo</code> to keep props stable</li>
+            <li>Keep state local, close to where it's used</li>
+            <li>Avoid creating big objects inside render</li>
+          </ul></div>
+          <div class="card"><h4>Lists &amp; media</h4><ul>
+            <li><code>FlatList</code> with <code>keyExtractor</code>, <code>getItemLayout</code>, <code>windowSize</code>, <code>initialNumToRender</code></li>
+            <li>Consider <code>@shopify/flash-list</code> for huge lists</li>
+            <li>Resize images on the server and cache them (<code>expo-image</code>)</li>
+          </ul></div>
+          <div class="card"><h4>Animations</h4><ul>
+            <li><code>useNativeDriver: true</code> (transform / opacity)</li>
+            <li>Reanimated worklets run on the UI thread</li>
+          </ul></div>
+          <div class="card"><h4>Startup &amp; bundle</h4><ul>
+            <li>Hermes engine (default) gives faster startup via bytecode</li>
+            <li>New Architecture: lazy Turbo Modules</li>
+            <li>Remove <code>console.log</code> in production, and prune large dependencies</li>
+          </ul></div>
+        </div>
+        <h3>Why FlatList is fast — virtualization</h3>
+        <div class="lab virtlab">
+          <div class="lab-title">1,000 rows, but only a window is actually rendered. Scroll it.</div>
+          <div class="controls"><label>windowSize (extra rows above/below)<select class="virt-window"><option>2</option><option selected>5</option><option>10</option></select></label></div>
+          <div class="virt-box" tabindex="0" aria-label="Virtualized list demo"></div>
+          <div class="virt-stats">Rendered rows: <b class="virt-count">0</b> of 1000 · visible window: <b class="virt-range"></b></div>
+        </div>
+        <script type="text/x-snippet" data-live data-title="MemoPerformance.js">
+          import React, { memo, useCallback, useMemo, useState } from 'react';
+          import { View, Text, Pressable, FlatList, StyleSheet } from 'react-native';
+
+          const renderCounts = {};
+
+          const Row = memo(({ item, onToggle }) => {
+            renderCounts[item.id] = (renderCounts[item.id] || 0) + 1;
+            return (
+              <Pressable style={[styles.row, item.isFavourite && styles.fav]} onPress={() => onToggle(item.id)}>
+                <Text>{item.isFavourite ? '★' : '☆'} {item.title}</Text>
+                <Text style={styles.count}>renders: {renderCounts[item.id]}</Text>
+              </Pressable>
+            );
+          });
+
+          export default function App() {
+            const [items, setItems] = useState(() =>
+              Array.from({ length: 30 }, (_, i) => ({ id: i + 1, title: `Item ${i + 1}`, isFavourite: false }))
+            );
+            const [ticks, setTicks] = useState(0);
+
+            const handleToggle = useCallback((id) => {
+              setItems((current) => current.map((it) => (it.id === id ? { ...it, isFavourite: !it.isFavourite } : it)));
+            }, []);
+
+            const favouriteCount = useMemo(() => items.filter((i) => i.isFavourite).length, [items]);
+
+            return (
+              <View style={{ flex: 1 }}>
+                <View style={styles.header}>
+                  <Text style={styles.headerText}>★ {favouriteCount} · parent renders {ticks}</Text>
+                  <Pressable style={styles.btn} onPress={() => setTicks((t) => t + 1)}><Text style={{ color: '#fff' }}>Re-render parent</Text></Pressable>
+                </View>
+                <FlatList data={items} keyExtractor={(i) => String(i.id)} renderItem={({ item }) => <Row item={item} onToggle={handleToggle} />} />
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            header: { padding: 12, backgroundColor: '#0F172A', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+            headerText: { color: '#fff' },
+            btn: { backgroundColor: '#00509E', padding: 8, borderRadius: 6 },
+            row: { padding: 14, borderBottomWidth: 1, borderBottomColor: '#E2E8F0', flexDirection: 'row', justifyContent: 'space-between' },
+            fav: { backgroundColor: '#FEF9C3' },
+            count: { color: '#94A3B8', fontSize: 12 },
+          });
+        </script>
+        <p style="font-size:.9rem;color:var(--muted)">Experiment: tap "Re-render parent", and row render counts stay the same thanks to <code>memo</code> + <code>useCallback</code>. Remove <code>memo(...)</code> or <code>useCallback</code> and watch every row re-render.</p>
+      </section>
+
+      <!-- 9. PLATFORM SPECIFIC -->
+      <section class="topic" id="u5-platform" data-title="Platform-specific code base">
+        <h2>Platform-specific code base</h2>
+        <p>This builds on Unit IV. In larger apps, organise platform differences so they don't leak <code>if (Platform.OS…)</code> everywhere.</p>
+        <div class="diagram">
+          <pre class="tree">src/components/
+├── DatePicker/
+│   ├── <span class="hl">index.android.js</span>   <span class="cm">← Material calendar dialog</span>
+│   ├── <span class="hl">index.ios.js</span>       <span class="cm">← iOS wheel picker</span>
+│   └── <span class="hl">index.web.js</span>       <span class="cm">← &lt;input type="date"&gt;</span>
+├── ShadowCard.js          <span class="cm">← Platform.select for elevation vs shadow*</span>
+└── haptics.native.js      <span class="cm">← vibration only on devices (web gets haptics.js no-op)</span></pre>
+          <p class="cap">Fig 5.9 — Folder-per-component with platform files. Imports stay <code>import DatePicker from './DatePicker'</code>.</p>
+        </div>
+        <table>
+          <tr><th>Area</th><th>Android</th><th>iOS</th></tr>
+          <tr><td>Back navigation</td><td>Hardware back button (<code>BackHandler</code>)</td><td>Swipe-from-edge gesture</td></tr>
+          <tr><td>Permissions</td><td>Runtime + <code>AndroidManifest</code> (via app.json plugins)</td><td><code>Info.plist</code> usage strings (NSCameraUsageDescription)</td></tr>
+          <tr><td>Keyboard avoiding</td><td><code>behavior={undefined}</code> (adjustResize)</td><td><code>behavior="padding"</code></td></tr>
+          <tr><td>Biometrics</td><td>Fingerprint / face (Class 3)</td><td>Face ID / Touch ID</td></tr>
+          <tr><td>Distribution</td><td>.apk (sideload) / .aab (Play Store)</td><td>.ipa via App Store / TestFlight</td></tr>
+        </table>
+        <script type="text/x-snippet" data-lang="jsx" data-title="src/hooks/useAndroidBackExit.js">
+          import { useEffect } from 'react';
+          import { BackHandler, Alert, Platform } from 'react-native';
+
+          export const useAndroidBackExit = () => {
+            useEffect(() => {
+              if (Platform.OS !== 'android') return undefined;
+              const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+                Alert.alert('Exit ShopLite?', '', [
+                  { text: 'Stay', style: 'cancel' },
+                  { text: 'Exit', onPress: () => BackHandler.exitApp() },
+                ]);
+                return true;
+              });
+              return () => subscription.remove();
+            }, []);
+          };
+        </script>
+      </section>
+
+      <!-- 10. NATIVE -->
+      <section class="topic" id="u5-native" data-title="Native components & RN ↔ native">
+        <h2>Native components &amp; communication between native and React Native</h2>
+        <p class="lead">When a feature isn't available in JS, for example a custom Android widget or a vendor SDK, you write it in Kotlin/Swift and expose it to JS as a <b>Native Module</b> (functions) or a <b>Native UI Component</b> (a view).</p>
+        <div class="diagram">
+          <div class="layers">
+            <div class="layer"><div class="node c1">JS: &lt;GradientView color="#00509E" /&gt;</div><div class="node c1">JS: await Battery.getLevel()</div></div>
+            <div class="layer-link">↓ props / calls ↓  ·  ↑ events / promises ↑  — through <b>JSI + Codegen</b> (new arch) or the Bridge (legacy)</div>
+            <div class="layer"><div class="node c3">Native UI Component<small>ViewManager → android.view.View</small></div><div class="node c2">Native / Turbo Module<small>Kotlin class with @ReactMethod</small></div></div>
+            <div class="layer-link">↓</div>
+            <div class="layer"><div class="node c4">Android SDK / Java/Kotlin libraries</div></div>
+          </div>
+          <p class="cap">Fig 5.10 — Two directions: JS → native (props, method calls) and native → JS (events, promise results)</p>
+        </div>
+        <h3>Android Native UI Component (Kotlin ViewManager)</h3>
+        <script type="text/x-snippet" data-lang="js" data-title="android/.../GradientViewManager.kt">
+          class GradientViewManager : SimpleViewManager<View>() {
+            override fun getName() = "GradientView"
+
+            override fun createViewInstance(context: ThemedReactContext): View = View(context)
+
+            @ReactProp(name = "color")
+            fun setColor(view: View, color: String) {
+              view.setBackgroundColor(Color.parseColor(color))
+            }
+          }
+
+          // Register it in a ReactPackage
+          class GradientPackage : ReactPackage {
+            override fun createViewManagers(ctx: ReactApplicationContext) = listOf(GradientViewManager())
+            override fun createNativeModules(ctx: ReactApplicationContext) = emptyList<NativeModule>()
+          }
+        </script>
+        <script type="text/x-snippet" data-lang="jsx" data-title="GradientView.js (JS side)">
+          import { requireNativeComponent } from 'react-native';
+
+          const GradientView = requireNativeComponent('GradientView');
+
+          export default function Banner() {
+            return <GradientView color="#00509E" style={{ height: 120, borderRadius: 12 }} />;
+          }
+        </script>
+        <h3>Native Module: methods + events (Expo Modules API, the easiest way with Expo)</h3>
+        <script type="text/x-terminal" data-title="Scaffold a local native module">
+          $ npx create-expo-module@latest --local battery
+          ✔ What is the name of the local module? … battery
+          ✔ Created modules/battery (android/, ios/, index.ts)
+          $ npx expo run:android
+          › Building app with native module (needs Android Studio, not Expo Go)
+        </script>
+        <script type="text/x-snippet" data-lang="js" data-title="modules/battery/android/.../BatteryModule.kt">
+          class BatteryModule : Module() {
+            override fun definition() = ModuleDefinition {
+              Name("Battery")
+
+              Function("getLevel") {
+                val manager = appContext.reactContext!!.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
+                manager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
+              }
+
+              Events("onLowBattery")   // native → JS: sendEvent("onLowBattery", mapOf("level" to 15))
+            }
+          }
+        </script>
+        <script type="text/x-snippet" data-lang="jsx" data-title="Using it from JS">
+          import { requireNativeModule } from 'expo-modules-core';
+
+          const Battery = requireNativeModule('Battery');
+
+          const level = Battery.getLevel();                       // JS → native (sync via JSI)
+          const subscription = Battery.addListener('onLowBattery', ({ level }) => {
+            console.log('Battery low:', level);                   // native → JS event
+          });
+        </script>
+        <div class="callout warn"><strong>Expo Go can't load custom native code</strong>Custom modules and components need a <b>development build</b> (<code>npx expo run:android</code> or <code>eas build --profile development</code>).</div>
+      </section>
+
+      <!-- 11. STATE -->
+      <section class="topic" id="u5-state" data-title="State management: Redux / Zustand">
+        <h2>State management — Context vs Redux Toolkit vs Zustand</h2>
+        <table>
+          <tr><th>State type</th><th>Example</th><th>Tool</th></tr>
+          <tr><td>Local UI</td><td>input text, modal open</td><td><code>useState</code></td></tr>
+          <tr><td>Shared, rarely changing</td><td>theme, logged-in user</td><td>Context</td></tr>
+          <tr><td>Global, frequently changing</td><td>cart, notifications, filters</td><td><b>Zustand</b> or <b>Redux Toolkit</b></td></tr>
+          <tr><td>Server cache</td><td>products list from API</td><td>TanStack Query (optional)</td></tr>
+          <tr><td>Persisted on device</td><td>token, settings, offline data</td><td>SecureStore / AsyncStorage / SQLite</td></tr>
+        </table>
+        <div class="grid2">
+          <div class="diagram">
+            <b>Redux (one-way data flow)</b>
+            <div class="flow v" style="margin-top:.5rem">
+              <div class="node c1">View<small>useSelector(state =&gt; state.cart)</small></div><div class="arr">↓ dispatch(addItem(p))</div>
+              <div class="node c4">Action<small>{ type: 'cart/addItem', payload }</small></div><div class="arr">↓</div>
+              <div class="node c2">Reducer (slice)<small>pure: (state, action) =&gt; newState</small></div><div class="arr">↓</div>
+              <div class="node c3">Store<small>single source of truth</small></div><div class="arr">↺ notifies View → re-render</div>
+            </div>
+          </div>
+          <div class="diagram">
+            <b>Zustand (hook-based store)</b>
+            <div class="flow v" style="margin-top:.5rem">
+              <div class="node c3">create((set) =&gt; ({ items, addItem }))</div><div class="arr">↓ returns a hook</div>
+              <div class="node c1">const items = useCartStore(s =&gt; s.items)</div><div class="arr">↓ call action</div>
+              <div class="node c2">addItem(p) → set(...)</div><div class="arr">↺ only subscribers of changed slice re-render</div>
+            </div>
+            <p class="cap">No Provider, no actions/reducers boilerplate</p>
+          </div>
+        </div>
+        <h3>Zustand cart (runs live)</h3>
+        <script type="text/x-snippet" data-live data-title="useCartStore.js + screens">
+          import React from 'react';
+          import { View, Text, Pressable, FlatList, StyleSheet } from 'react-native';
+          import { create } from 'zustand';
+
+          const useCartStore = create((set) => ({
+            items: [],
+            addItem: (product) =>
+              set((state) => {
+                const existing = state.items.find((i) => i.id === product.id);
+                if (existing) return { items: state.items.map((i) => (i.id === product.id ? { ...i, qty: i.qty + 1 } : i)) };
+                return { items: [...state.items, { ...product, qty: 1 }] };
+              }),
+            removeItem: (id) => set((state) => ({ items: state.items.filter((i) => i.id !== id) })),
+            clear: () => set({ items: [] }),
+          }));
+
+          const products = [
+            { id: 1, title: 'Earbuds', price: 1499 },
+            { id: 2, title: 'Smart Watch', price: 2999 },
+            { id: 3, title: 'Power Bank', price: 1299 },
+          ];
+
+          const CartHeader = () => {
+            const items = useCartStore((s) => s.items);
+            const total = items.reduce((sum, i) => sum + i.qty * i.price, 0);
+            const count = items.reduce((sum, i) => sum + i.qty, 0);
+            return <Text style={styles.header}>🛒 {count} items · ₹{total}</Text>;
+          };
+
+          const ProductRow = ({ product }) => {
+            const addItem = useCartStore((s) => s.addItem);
+            return (
+              <View style={styles.row}>
+                <Text style={{ flex: 1 }}>{product.title} — ₹{product.price}</Text>
+                <Pressable style={styles.btn} onPress={() => addItem(product)}><Text style={styles.btnText}>Add</Text></Pressable>
+              </View>
+            );
+          };
+
+          const CartList = () => {
+            const items = useCartStore((s) => s.items);
+            const removeItem = useCartStore((s) => s.removeItem);
+            return (
+              <FlatList
+                data={items}
+                keyExtractor={(i) => String(i.id)}
+                ListEmptyComponent={<Text style={styles.empty}>Cart is empty</Text>}
+                renderItem={({ item }) => (
+                  <Pressable onLongPress={() => removeItem(item.id)} style={styles.cartItem}>
+                    <Text>{item.title} × {item.qty} (long-press to remove)</Text>
+                  </Pressable>
+                )}
+              />
+            );
+          };
+
+          export default function App() {
+            const clear = useCartStore((s) => s.clear);
+            return (
+              <View style={styles.container}>
+                <CartHeader />
+                {products.map((p) => <ProductRow key={p.id} product={p} />)}
+                <Text style={styles.section}>Cart</Text>
+                <CartList />
+                <Pressable onPress={clear}><Text style={styles.clear}>Clear cart</Text></Pressable>
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            container: { flex: 1, padding: 16 },
+            header: { fontSize: 20, fontWeight: '800', marginBottom: 12 },
+            row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8 },
+            btn: { backgroundColor: '#00509E', paddingVertical: 6, paddingHorizontal: 14, borderRadius: 6 },
+            btnText: { color: '#fff', fontWeight: '600' },
+            section: { fontWeight: '700', marginTop: 16, marginBottom: 6 },
+            cartItem: { padding: 10, backgroundColor: '#E3F2FD', borderRadius: 8, marginBottom: 6 },
+            empty: { color: '#94A3B8' },
+            clear: { color: '#DC2626', textAlign: 'center', marginTop: 12 },
+          });
+        </script>
+        <h3>Same cart with Redux Toolkit</h3>
+        <script type="text/x-terminal" data-title="Install Redux Toolkit">
+          $ npm install @reduxjs/toolkit react-redux
+          added 7 packages in 3s
+        </script>
+        <script type="text/x-snippet" data-lang="jsx" data-title="src/store/cartSlice.js + store.js + usage">
+          import { configureStore, createSlice } from '@reduxjs/toolkit';
+          import { Provider, useDispatch, useSelector } from 'react-redux';
+
+          const cartSlice = createSlice({
+            name: 'cart',
+            initialState: { items: [] },
+            reducers: {
+              addItem: (state, action) => {
+                const existing = state.items.find((i) => i.id === action.payload.id);
+                if (existing) existing.qty += 1;            // Immer lets us "mutate" safely
+                else state.items.push({ ...action.payload, qty: 1 });
+              },
+              removeItem: (state, action) => {
+                state.items = state.items.filter((i) => i.id !== action.payload);
+              },
+            },
+          });
+
+          export const { addItem, removeItem } = cartSlice.actions;
+          export const store = configureStore({ reducer: { cart: cartSlice.reducer } });
+
+          // App.js → <Provider store={store}><RootNavigator /></Provider>
+
+          const AddButton = ({ product }) => {
+            const dispatch = useDispatch();
+            const count = useSelector((state) => state.cart.items.length);
+            return <Button title={`Add (${count})`} onPress={() => dispatch(addItem(product))} />;
+          };
+        </script>
+        <table>
+          <tr><th></th><th>Redux Toolkit</th><th>Zustand</th></tr>
+          <tr><td>Boilerplate</td><td>Medium (slices, Provider)</td><td>Very low</td></tr>
+          <tr><td>DevTools / time travel</td><td>Excellent</td><td>Via middleware</td></tr>
+          <tr><td>Best for</td><td>Large teams, strict patterns, complex flows</td><td>Small–medium apps, quick global state</td></tr>
+          <tr><td>Bundle size</td><td>~13 kB</td><td>~1 kB</td></tr>
+        </table>
+      </section>
+
+      <!-- 12. ERRORS -->
+      <section class="topic" id="u5-errors" data-title="Exception handling">
+        <h2>Exception handling in React Native</h2>
+        <div class="diagram">
+          <div class="flow v">
+            <div class="node c1" style="min-width:420px">Layer 1 — try / catch around async calls<small>show a friendly message + Retry</small></div>
+            <div class="arr">↓ uncaught render errors</div>
+            <div class="node c2" style="min-width:420px">Layer 2 — Error Boundary component<small>catches errors while rendering children → fallback UI</small></div>
+            <div class="arr">↓ anything else</div>
+            <div class="node c5" style="min-width:420px">Layer 3 — Global handler + crash reporting<small>ErrorUtils.setGlobalHandler, Sentry / Crashlytics</small></div>
+          </div>
+          <p class="cap">Fig 5.11 — Defence in depth for errors</p>
+        </div>
+        <ul>
+          <li>Error boundaries catch errors in <b>render and lifecycle methods</b>, not in event handlers or async code. Use try/catch there.</li>
+          <li>Map technical errors to human messages: "Network Error" becomes "You're offline. Check your connection."</li>
+          <li>Validate input before sending. Throw <code>new Error('…')</code> with meaningful messages from your API layer.</li>
+        </ul>
+        <script type="text/x-snippet" data-live data-title="ErrorBoundary.js">
+          import React, { useState } from 'react';
+          import { View, Text, Pressable, StyleSheet } from 'react-native';
+
+          class ErrorBoundary extends React.Component {
+            constructor(props) {
+              super(props);
+              this.state = { error: null };
+            }
+
+            static getDerivedStateFromError(error) {
+              return { error };
+            }
+
+            componentDidCatch(error, info) {
+              console.error('Report to Sentry:', error.message);
+            }
+
+            handleReset = () => this.setState({ error: null });
+
+            render() {
+              if (this.state.error) {
+                return (
+                  <View style={styles.fallback}>
+                    <Text style={styles.big}>😵 Something went wrong</Text>
+                    <Text style={styles.msg}>{this.state.error.message}</Text>
+                    <Pressable style={styles.button} onPress={this.handleReset}><Text style={styles.buttonText}>Try again</Text></Pressable>
+                  </View>
+                );
+              }
+              return this.props.children;
+            }
+          }
+
+          const ProductPrice = ({ product }) => <Text style={styles.price}>₹{product.price.toFixed(2)}</Text>;
+
+          export default function App() {
+            const [product, setProduct] = useState({ price: 1499 });
+
+            const handleAsyncError = async () => {
+              try {
+                throw new Error('Network Error');
+              } catch (e) {
+                console.warn('Caught in try/catch → showing friendly message');
+                alert("You're offline. Please check your connection.");
+              }
+            };
+
+            return (
+              <View style={styles.container}>
+                <ErrorBoundary>
+                  <ProductPrice product={product} />
+                  <Pressable style={styles.button} onPress={() => setProduct({})}>
+                    <Text style={styles.buttonText}>Break render (price undefined)</Text>
+                  </Pressable>
+                </ErrorBoundary>
+                <Pressable style={[styles.button, { backgroundColor: '#7C3AED' }]} onPress={handleAsyncError}>
+                  <Text style={styles.buttonText}>Async error → try/catch</Text>
+                </Pressable>
+                <Pressable onPress={() => setProduct({ price: 1499 })}><Text style={styles.link}>Restore data</Text></Pressable>
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            container: { flex: 1, justifyContent: 'center', padding: 24, gap: 12 },
+            price: { fontSize: 32, fontWeight: '800', textAlign: 'center' },
+            button: { backgroundColor: '#00509E', padding: 14, borderRadius: 10, alignItems: 'center', marginTop: 8 },
+            buttonText: { color: '#fff', fontWeight: '700' },
+            fallback: { backgroundColor: '#FEF2F2', padding: 20, borderRadius: 12, alignItems: 'center' },
+            big: { fontSize: 20, fontWeight: '700' },
+            msg: { color: '#B91C1C', marginVertical: 8, textAlign: 'center' },
+            link: { textAlign: 'center', color: '#00509E', marginTop: 8 },
+          });
+        </script>
+        <script type="text/x-snippet" data-lang="js" data-title="index.js — global handler">
+          import { registerRootComponent } from 'expo';
+          import App from './App';
+
+          const defaultHandler = ErrorUtils.getGlobalHandler();
+          ErrorUtils.setGlobalHandler((error, isFatal) => {
+            console.log('Global error', isFatal ? '(fatal)' : '', error.message);
+            // send to crash reporting here, then keep RN's default behaviour
+            defaultHandler(error, isFatal);
+          });
+
+          registerRootComponent(App);
+        </script>
+      </section>
+
+      <!-- 13. DEPLOYMENT -->
+      <section class="topic" id="u5-deploy" data-title="Deployment: Headless JS, APK, Play Store">
+        <h2>Deployment — Headless JS, building an APK, publishing to Google Play</h2>
+        <h3>Headless JS (Android background tasks)</h3>
+        <p>Headless JS lets Android run a <b>JS task with no UI</b>, for example syncing data when a push notification arrives or the device reboots. A native <code>HeadlessJsTaskService</code> starts the JS engine and calls a function you registered with <code>AppRegistry</code>.</p>
+        <div class="diagram">
+          <div class="flow">
+            <div class="node c4">Android event<small>push, boot, alarm</small></div><div class="arr">→</div>
+            <div class="node c2">HeadlessJsTaskService<small>Kotlin, starts JS runtime</small></div><div class="arr">→</div>
+            <div class="node c1">AppRegistry task<small>async JS function</small></div><div class="arr">→</div>
+            <div class="node c3">Do work, resolve<small>no UI rendered</small></div>
+          </div>
+          <p class="cap">Fig 5.12 — Headless JS flow. With Expo, prefer <code>expo-task-manager</code> + <code>expo-background-fetch</code>, which wrap this for you.</p>
+        </div>
+        <div class="grid2">
+          <script type="text/x-snippet" data-lang="js" data-title="index.js (register task)">
+            import { AppRegistry } from 'react-native';
+
+            const syncCartTask = async (taskData) => {
+              console.log('Headless sync started', taskData);
+              // await api.post('/cart/sync', await loadPendingCart());
+            };
+
+            AppRegistry.registerHeadlessTask('SyncCart', () => syncCartTask);
+          </script>
+          <script type="text/x-snippet" data-lang="js" data-title="SyncCartService.kt (native)">
+            class SyncCartService : HeadlessJsTaskService() {
+              override fun getTaskConfig(intent: Intent?): HeadlessJsTaskConfig? {
+                val extras = intent?.extras ?: return null
+                return HeadlessJsTaskConfig(
+                  "SyncCart",                  // task name registered in JS
+                  Arguments.fromBundle(extras),
+                  5000,                        // timeout ms
+                  true                         // allowed in foreground
+                )
+              }
+            }
+          </script>
+        </div>
+        <h3>Build pipeline</h3>
+        <div class="diagram">
+          <div class="flow">
+            <div class="node c1">Code + app.json<small>version, android.package</small></div><div class="arr">→</div>
+            <div class="node c2">eas build<small>cloud Gradle build + signing keystore</small></div><div class="arr">→</div>
+            <div class="flow v">
+              <div class="node c3">preview profile → .apk<small>install directly / share with testers</small></div>
+              <div class="node c4">production profile → .aab<small>required by Google Play</small></div>
+            </div>
+            <div class="arr">→</div>
+            <div class="node c5">Play Console<small>internal → closed → production</small></div>
+          </div>
+          <p class="cap">Fig 5.13 — From source to store</p>
+        </div>
+        <script type="text/x-snippet" data-lang="json" data-title="eas.json">
+          {
+            "cli": { "version": ">= 13.0.0", "appVersionSource": "remote" },
+            "build": {
+              "development": { "developmentClient": true, "distribution": "internal" },
+              "preview": { "distribution": "internal", "android": { "buildType": "apk" } },
+              "production": { "autoIncrement": true }
+            },
+            "submit": { "production": {} }
+          }
+        </script>
+        <script type="text/x-terminal" data-title="Build an APK with EAS">
+          $ npm install -g eas-cli
+          added 1 package in 12s
+          $ eas login
+          ✔ Logged in as your-expo-username
+          $ eas build:configure
+          ✔ Generated eas.json
+          $ eas build -p android --profile preview
+          ✔ Using remote Android credentials (Expo server)
+          ✔ Generate a new Android Keystore? … yes
+          ✔ Uploaded to EAS (2.1 MB)
+          Build queued… Build in progress… (≈10–15 min on free tier)
+          ✔ Build finished
+          🤖 Android app: https://expo.dev/artifacts/eas/abc123.apk
+          [QR]
+          › Scan to install the APK on your phone
+        </script>
+        <details><summary>Build locally instead (no Expo account, needs Android Studio + JDK 17)</summary>
+          <script type="text/x-terminal" data-title="Local release build">
+            $ npx expo prebuild -p android
+            ✔ Created native directory ./android
+            $ cd android
+            $ ./gradlew assembleRelease
+            BUILD SUCCESSFUL in 3m 41s
+            # APK: android/app/build/outputs/apk/release/app-release.apk
+          </script>
+        </details>
+        <h3>Publishing to Google Play — checklist</h3>
+        <ol>
+          <li>Create a Google Play Developer account (one-time $25 fee).</li>
+          <li>Set a unique <code>android.package</code> (e.g. <code>com.college.shoplite</code>) and <code>version</code> in app.json.</li>
+          <li><code>eas build -p android --profile production</code> → signed <b>.aab</b>.</li>
+          <li>Play Console → Create app → fill <b>store listing</b>: title, description, 512×512 icon, feature graphic, screenshots.</li>
+          <li>Complete <b>App content</b>: privacy policy URL, data safety form, content rating, target audience, ads declaration.</li>
+          <li>Upload the .aab to <b>Internal testing</b>. New personal accounts must run a <b>closed test</b> before production.</li>
+          <li>Promote to <b>Production</b> → review (hours to a few days) → live. Or automate with <code>eas submit -p android</code>.</li>
+          <li>Ship JS-only fixes over the air with <code>expo-updates</code> / <code>eas update</code>, without a store review.</li>
+        </ol>
+      </section>
+
+      <!-- 14. LAB -->
+      <section class="topic" id="u5-lab" data-title="Lab: Face auth, QR, SQLite, Ads, APK">
+        <h2>Lab exercise — extend the Unit IV app</h2>
+        <p class="lead">(a) Face-based authentication, (b) QR scanning with the camera, (c) transient data in SQLite / device storage, (d) ads, and finally (2) an .apk.</p>
+        <script type="text/x-terminal" data-title="Install SDK 52 modules">
+          $ npx expo install expo-local-authentication expo-secure-store expo-camera expo-sqlite @react-native-async-storage/async-storage
+          › Installing 5 SDK 52.0.0 compatible native modules using npm
+          > expo-local-authentication@~15.0.2 expo-secure-store@~14.0.1 expo-camera@~16.0.16 expo-sqlite@~15.1.2 @react-native-async-storage/async-storage@1.23.1
+          ✔ added 5 packages
+        </script>
+        <script type="text/x-snippet" data-lang="json" data-title="app.json → expo.plugins (permissions)">
+          {
+            "plugins": [
+              ["expo-camera", { "cameraPermission": "Allow $(PRODUCT_NAME) to scan QR codes on products." }],
+              ["expo-local-authentication", { "faceIDPermission": "Allow $(PRODUCT_NAME) to unlock with Face ID." }],
+              "expo-secure-store",
+              "expo-sqlite"
+            ]
+          }
+        </script>
+
+        <h3>(a) Face / fingerprint authentication</h3>
+        <div class="diagram">
+          <div class="flow">
+            <div class="node c1">App opens</div><div class="arr">→</div>
+            <div class="node c2">SecureStore has session?</div><div class="arr">→<small>yes</small></div>
+            <div class="node c4">hasHardwareAsync + isEnrolledAsync</div><div class="arr">→</div>
+            <div class="node c3">authenticateAsync()<small>Face ID / fingerprint prompt</small></div><div class="arr">→<small>success</small></div>
+            <div class="node c1">Restore user → Dashboard</div>
+          </div>
+          <p class="cap">Fig 5.14 — Biometric unlock of a saved session (the password is never stored)</p>
+        </div>
+        <script type="text/x-snippet" data-live data-title="BiometricUnlock.js">
+          import React, { useState } from 'react';
+          import { View, Text, Pressable, StyleSheet } from 'react-native';
+          import * as LocalAuthentication from 'expo-local-authentication';
+          import * as SecureStore from 'expo-secure-store';
+
+          export default function App() {
+            const [status, setStatus] = useState('Locked 🔒');
+
+            const handleSaveSession = async () => {
+              await SecureStore.setItemAsync('session', JSON.stringify({ name: 'Asha', token: 'demo-token' }));
+              setStatus('Session saved securely. Now tap Unlock.');
+            };
+
+            const handleUnlock = async () => {
+              const hasHardware = await LocalAuthentication.hasHardwareAsync();
+              const isEnrolled = await LocalAuthentication.isEnrolledAsync();
+              if (!hasHardware || !isEnrolled) { setStatus('No biometrics on this device'); return; }
+
+              const result = await LocalAuthentication.authenticateAsync({
+                promptMessage: 'Unlock ShopLite',
+                fallbackLabel: 'Use passcode',
+              });
+              if (!result.success) { setStatus(`Failed: ${result.error}`); return; }
+
+              const session = JSON.parse(await SecureStore.getItemAsync('session'));
+              setStatus(session ? `Welcome back, ${session.name} ✅` : 'Unlocked, but no saved session');
+            };
+
+            return (
+              <View style={styles.container}>
+                <Text style={styles.icon}>🙂</Text>
+                <Text style={styles.status}>{status}</Text>
+                <Pressable style={styles.button} onPress={handleSaveSession}><Text style={styles.text}>1 · Save session</Text></Pressable>
+                <Pressable style={[styles.button, { backgroundColor: '#16A34A' }]} onPress={handleUnlock}><Text style={styles.text}>2 · Unlock with Face ID</Text></Pressable>
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            container: { flex: 1, justifyContent: 'center', padding: 24, gap: 12 },
+            icon: { fontSize: 64, textAlign: 'center' },
+            status: { textAlign: 'center', fontSize: 16, marginBottom: 12 },
+            button: { backgroundColor: '#00509E', padding: 14, borderRadius: 10, alignItems: 'center' },
+            text: { color: '#fff', fontWeight: '700' },
+          });
+        </script>
+
+        <h3>(b) Scan a QR code with the camera</h3>
+        <script type="text/x-snippet" data-lang="jsx" data-title="src/screens/ScannerScreen.js (runs on device)">
+          import React, { useState } from 'react';
+          import { View, Text, StyleSheet, Alert } from 'react-native';
+          import { CameraView, useCameraPermissions } from 'expo-camera';
+          import PrimaryButton from '../components/PrimaryButton';
+          import { saveScan } from '../db/scanHistory';
+
+          const ScannerScreen = ({ navigation }) => {
+            const [permission, requestPermission] = useCameraPermissions();
+            const [isScanned, setIsScanned] = useState(false);
+
+            if (!permission) return <View style={styles.center} />;
+
+            if (!permission.granted) {
+              return (
+                <View style={styles.center}>
+                  <Text style={styles.message}>Camera access is needed to scan QR codes.</Text>
+                  <PrimaryButton title="Grant permission" onPress={requestPermission} />
+                </View>
+              );
+            }
+
+            const handleBarcodeScanned = async ({ data }) => {
+              setIsScanned(true);
+              await saveScan(data);
+              Alert.alert('QR scanned', data, [
+                { text: 'Scan again', onPress: () => setIsScanned(false) },
+                { text: 'History', onPress: () => navigation.navigate('ScanHistory') },
+              ]);
+            };
+
+            return (
+              <View style={styles.container}>
+                <CameraView
+                  style={StyleSheet.absoluteFill}
+                  facing="back"
+                  barcodeScannerSettings={{ barcodeTypes: ['qr'] }}
+                  onBarcodeScanned={isScanned ? undefined : handleBarcodeScanned}
+                />
+                <View style={styles.frame} />
+              </View>
+            );
+          };
+
+          const styles = StyleSheet.create({
+            container: { flex: 1, backgroundColor: '#000', alignItems: 'center', justifyContent: 'center' },
+            frame: { width: 240, height: 240, borderWidth: 3, borderColor: '#61dafb', borderRadius: 16 },
+            center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
+            message: { textAlign: 'center', marginBottom: 16, fontSize: 16 },
+          });
+
+          export default ScannerScreen;
+        </script>
+
+        <h3>(c) Transient data: SQLite and device storage</h3>
+        <table>
+          <tr><th>Storage</th><th>Data shape</th><th>Use for</th></tr>
+          <tr><td><code>AsyncStorage</code></td><td>key → string (JSON)</td><td>settings, onboarding seen, last search</td></tr>
+          <tr><td><code>expo-secure-store</code></td><td>key → small encrypted string</td><td>tokens, session</td></tr>
+          <tr><td><code>expo-sqlite</code></td><td>relational tables + SQL</td><td>scan history, offline cart, queues</td></tr>
+        </table>
+        <script type="text/x-snippet" data-lang="js" data-title="src/db/scanHistory.js (expo-sqlite 15, SDK 52)">
+          import * as SQLite from 'expo-sqlite';
+
+          let databasePromise = null;
+
+          const getDatabase = () => {
+            if (!databasePromise) {
+              databasePromise = (async () => {
+                const db = await SQLite.openDatabaseAsync('shoplite.db');
+                await db.execAsync(`
+                  PRAGMA journal_mode = WAL;
+                  CREATE TABLE IF NOT EXISTS scans (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    code TEXT NOT NULL,
+                    scanned_at TEXT NOT NULL
+                  );
+                `);
+                return db;
+              })();
+            }
+            return databasePromise;
+          };
+
+          export const saveScan = async (code) => {
+            const db = await getDatabase();
+            await db.runAsync('INSERT INTO scans (code, scanned_at) VALUES (?, ?)', code, new Date().toISOString());
+          };
+
+          export const getRecentScans = async () => {
+            const db = await getDatabase();
+            return db.getAllAsync('SELECT * FROM scans ORDER BY id DESC LIMIT 20');
+          };
+
+          export const clearScans = async () => {
+            const db = await getDatabase();
+            await db.runAsync('DELETE FROM scans');
+          };
+        </script>
+        <script type="text/x-snippet" data-live data-title="RecentSearches.js (AsyncStorage)">
+          import React, { useEffect, useState } from 'react';
+          import { View, Text, TextInput, Pressable, StyleSheet } from 'react-native';
+          import AsyncStorage from '@react-native-async-storage/async-storage';
+
+          const STORAGE_KEY = 'recent_searches';
+
+          export default function App() {
+            const [query, setQuery] = useState('');
+            const [recent, setRecent] = useState([]);
+
+            useEffect(() => {
+              AsyncStorage.getItem(STORAGE_KEY).then((saved) => setRecent(saved ? JSON.parse(saved) : []));
+            }, []);
+
+            const handleSearch = async () => {
+              if (!query.trim()) return;
+              const next = [query.trim(), ...recent.filter((r) => r !== query.trim())].slice(0, 5);
+              setRecent(next);
+              setQuery('');
+              await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+              console.log('Saved to device storage:', next);
+            };
+
+            const handleClear = async () => {
+              await AsyncStorage.removeItem(STORAGE_KEY);
+              setRecent([]);
+            };
+
+            return (
+              <View style={styles.container}>
+                <TextInput style={styles.input} value={query} onChangeText={setQuery} onSubmitEditing={handleSearch} placeholder="Search products, press Enter" />
+                <Text style={styles.label}>Recent (survives a page reload ↻, like an app restart)</Text>
+                {recent.map((r) => <Text key={r} style={styles.item}>🕘 {r}</Text>)}
+                <Pressable onPress={handleClear}><Text style={styles.clear}>Clear history</Text></Pressable>
+              </View>
+            );
+          }
+
+          const styles = StyleSheet.create({
+            container: { flex: 1, padding: 20 },
+            input: { borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 10, padding: 12, backgroundColor: '#fff' },
+            label: { marginTop: 20, marginBottom: 8, color: '#64748B' },
+            item: { paddingVertical: 8, fontSize: 16 },
+            clear: { color: '#DC2626', marginTop: 16 },
+          });
+        </script>
+
+        <h3>(d) Ads integration (AdMob)</h3>
+        <div class="callout warn"><strong>Needs a development build</strong><code>react-native-google-mobile-ads</code> contains native code that Expo Go doesn't include. Use Google's <b>test IDs</b> during development, because clicking your own real ads can get the AdMob account banned.</div>
+        <script type="text/x-terminal" data-title="Install ads + dev client">
+          $ npx expo install react-native-google-mobile-ads expo-dev-client
+          ✔ added 2 packages
+          $ eas build -p android --profile development
+          ✔ Build finished → install the dev-client APK, then: npx expo start --dev-client
+        </script>
+        <script type="text/x-snippet" data-lang="json" data-title="app.json (plugins)">
+          {
+            "plugins": [
+              ["react-native-google-mobile-ads", {
+                "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+                "iosAppId": "ca-app-pub-3940256099942544~1458002511"
+              }]
+            ]
+          }
+        </script>
+        <script type="text/x-snippet" data-lang="jsx" data-title="src/components/AdBanner.js">
+          import React from 'react';
+          import { View } from 'react-native';
+          import { BannerAd, BannerAdSize, TestIds } from 'react-native-google-mobile-ads';
+
+          const AD_UNIT_ID = __DEV__ ? TestIds.ADAPTIVE_BANNER : 'ca-app-pub-xxxxxxxx/yyyyyyyy';
+
+          const AdBanner = () => (
+            <View style={{ alignItems: 'center' }}>
+              <BannerAd unitId={AD_UNIT_ID} size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER} />
+            </View>
+          );
+
+          export default AdBanner;
+        </script>
+        <h3>(2) Create the .apk</h3>
+        <p>Follow the <a href="#u5-deploy">Deployment</a> section: <code>eas build -p android --profile preview</code>, then install the APK from the QR or link it produces.</p>
+      </section>
+
+      <!-- 15. REVISION -->
+      <section class="topic" id="u5-exam" data-title="Revision, questions & quiz">
+        <h2>Revision sheet, exam questions &amp; quiz</h2>
+        <div class="grid2">
+          <div class="card"><h4>Must-remember</h4><ul>
+            <li>Responder lifecycle: shouldSet → grant → move → release / terminate.</li>
+            <li>Tokens go in SecureStore. Secrets never go in the bundle. Use HTTPS.</li>
+            <li>A BehaviorSubject has a current value and replays it. A plain Subject doesn't.</li>
+            <li>Axios: get / post / put / patch / delete + request &amp; response interceptors.</li>
+            <li>Jest = runner + mocks. RTL = render + query like a user + fireEvent.</li>
+            <li>60 fps → 16 ms per frame. Use memo / useCallback, FlatList virtualization and the native driver.</li>
+            <li>Native UI component = ViewManager. Native module = methods + events.</li>
+            <li>Redux: action → reducer → store. Zustand: create() hook.</li>
+            <li>Error boundary for render errors, try/catch for async, global handler for the rest.</li>
+            <li>Headless JS = background JS task on Android. APK for testing, AAB for the Play Store.</li>
+          </ul></div>
+          <div class="card"><h4>Likely exam questions</h4>
+            <p><b>Part A (2 marks)</b></p><ul>
+              <li>What is the gesture responder system?</li>
+              <li>Differentiate Subject and BehaviorSubject.</li>
+              <li>What is an Axios interceptor? Give one use.</li>
+              <li>What is Headless JS?</li>
+              <li>Differentiate APK and AAB.</li>
+            </ul>
+            <p><b>Part B / C (13–16 marks)</b></p><ul>
+              <li>Explain REST API integration using Axios with CRUD operations and interceptors.</li>
+              <li>Explain testing RN apps with Jest and RTL, with a sample test case.</li>
+              <li>Discuss performance engineering techniques in React Native.</li>
+              <li>Explain state management using Redux or Zustand with a diagram and code.</li>
+              <li>Explain native UI components and communication between native and RN.</li>
+              <li>Explain the steps to build an APK and publish to the Google Play Store.</li>
+              <li>Implement biometric auth, QR scanning and SQLite storage in an RN app.</li>
+            </ul>
+          </div>
+        </div>
+        <h3>Quick quiz</h3>
+        <div class="quiz" data-quiz="unit5"></div>
+        <h3>Study materials</h3>
+        <ul>
+          <li><a href="https://reactnative.dev/docs/getting-started" target="_blank" rel="noopener">React Native docs</a>: Core components, Gesture responder system, Performance, Testing.</li>
+          <li><a href="https://docs.expo.dev/" target="_blank" rel="noopener">Expo docs</a>: Tutorial, EAS Build, SDK reference (camera, local-authentication, sqlite).</li>
+          <li><a href="https://reactnavigation.org/docs/7.x/getting-started" target="_blank" rel="noopener">React Navigation 7 docs</a>: Stack navigator, Auth flow.</li>
+          <li><a href="https://callstack.github.io/react-native-testing-library/" target="_blank" rel="noopener">React Native Testing Library</a> and <a href="https://jestjs.io/docs/getting-started" target="_blank" rel="noopener">Jest</a>.</li>
+          <li><a href="https://rxjs.dev/guide/subject" target="_blank" rel="noopener">RxJS Subjects guide</a>, <a href="https://redux-toolkit.js.org/" target="_blank" rel="noopener">Redux Toolkit</a>, <a href="https://zustand.docs.pmnd.rs/" target="_blank" rel="noopener">Zustand</a>.</li>
+          <li>Textbook: Sakhniuk &amp; Boduch, <i>React and React Native</i>, 5th ed., Packt 2024: chapters on RN, navigation, gestures, networking, testing.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================== PLAYGROUND ============================== -->
+  <div id="pg" class="pg hidden" role="dialog" aria-modal="true" aria-label="Live React Native playground">
+    <div class="pg-box">
+      <div class="pg-head">
+        <span class="title">⚛ Live Playground</span>
+        <span class="sub" id="pg-file">App.js</span>
+        <span class="spacer"></span>
+        <label>Platform <select id="pg-os" aria-label="Simulated platform"><option value="android">Android</option><option value="ios">iOS</option><option value="web">Web</option></select></label>
+        <label><input type="checkbox" id="pg-auto" checked /> Fast Refresh</label>
+        <button class="btn primary" id="pg-run" aria-label="Run code">▶ Run (Ctrl+Enter)</button>
+        <button class="btn" id="pg-reset" aria-label="Reset code to original">↺ Reset</button>
+        <button class="btn" id="pg-close" aria-label="Close playground">✕ Close</button>
+      </div>
+      <div class="pg-body">
+        <div class="pg-editor"><textarea id="pg-code" spellcheck="false" aria-label="Code editor"></textarea></div>
+        <div class="pg-right">
+          <div class="phone android">
+            <div class="screen-wrap">
+              <div class="statusbar"><span>9:41 · <span id="pg-os-label">Android 14</span></span><span>📶 🔋</span></div>
+              <div id="pg-screen"></div>
+            </div>
+          </div>
+          <div class="pg-console">
+            <div class="pg-console-head"><span>Metro terminal · console.log</span><button id="pg-clear" aria-label="Clear console">clear</button></div>
+            <div id="pg-log" role="log" aria-live="polite"></div>
+          </div>
+          <p class="pg-hint">Simulated in the browser to teach concepts. Imports are resolved automatically. Run the real thing with <code>npx expo start</code>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/plain" id="starter-code">
+import React, { useState } from 'react';
+import { View, Text, Pressable, StyleSheet } from 'react-native';
+
+export default function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Hello, React Native! 👋</Text>
+      <Pressable style={styles.button} onPress={() => setCount(count + 1)}>
+        <Text style={styles.buttonText}>Tapped {count} times</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#E3F2FD' },
+  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 20, color: '#002B5B' },
+  button: { backgroundColor: '#00509E', paddingVertical: 12, paddingHorizontal: 24, borderRadius: 8 },
+  buttonText: { color: '#fff', fontSize: 16 },
+});
+  </script>
+
+  <script src="vendor/react.production.min.js"></script>
+  <script src="vendor/react-dom.production.min.js"></script>
+  <script src="vendor/babel.min.js"></script>
+  <script src="assets/rn-shim.js"></script>
+  <script src="assets/quiz.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
